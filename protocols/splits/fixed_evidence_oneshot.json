@@ -1,0 +1,591 @@
+{
+  "schema_version": "pbench-vlm-oneshot-v1",
+  "description": "Fixed one-shot visual exemplars per task/prerequisite/event type. All exemplar episodes and their lineage/chain closures are strictly excluded from fixed_evidence_test.json.",
+  "exemplar_count": 26,
+  "exemplars": {
+    "clip:1-1:tic_tac_toe": {
+      "base_id": "q930",
+      "kind": "clip",
+      "episode_id": "20260902_202911_d55380",
+      "entity_id": "seg_169c46a3e076d6a35729",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe",
+      "answer": {
+        "rubric_id": "place_target_cell",
+        "rule_id": null,
+        "action_result": "attempted_not_completed",
+        "evidence_role": "negative",
+        "compliance_issues": [],
+        "compliance_assessment": "unknown",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed attempted_not_completed attempt for place_target_cell (evidence_role=negative).",
+        "start_s": 0.0,
+        "end_s": 4.866
+      }
+    },
+    "clip:1-2:desk01": {
+      "base_id": "q948",
+      "kind": "clip",
+      "episode_id": "20260902_203432_672a3b",
+      "entity_id": "seg_c70752e9f206fcba359c",
+      "grid_id": "1-2",
+      "subtask_id": "desk01",
+      "answer": {
+        "rubric_id": "place_red_rect",
+        "rule_id": null,
+        "action_result": "completed",
+        "evidence_role": "positive",
+        "compliance_issues": [],
+        "compliance_assessment": "compliant",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed completed attempt for place_red_rect (evidence_role=positive).",
+        "start_s": 0.0,
+        "end_s": 2.566
+      }
+    },
+    "clip:1-3:desk01_selective": {
+      "base_id": "q814",
+      "kind": "clip",
+      "episode_id": "20260902_193223_c36fdf",
+      "entity_id": "seg_d16bc40eb0f75b1076e3",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective",
+      "answer": {
+        "rubric_id": "place_red_cube",
+        "rule_id": null,
+        "action_result": "attempted_not_completed",
+        "evidence_role": "negative",
+        "compliance_issues": [],
+        "compliance_assessment": "unknown",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed attempted_not_completed attempt for place_red_cube (evidence_role=negative).",
+        "start_s": 0.0,
+        "end_s": 3.9
+      }
+    },
+    "clip:2-1:front_to_right_and_start": {
+      "base_id": "q830",
+      "kind": "clip",
+      "episode_id": "20260902_193934_d43755",
+      "entity_id": "seg_3087a1a885a61e12f93d",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start",
+      "answer": {
+        "rubric_id": "pick_front_bread",
+        "rule_id": null,
+        "action_result": "completed",
+        "evidence_role": "positive",
+        "compliance_issues": [],
+        "compliance_assessment": "compliant",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed completed attempt for pick_front_bread (evidence_role=positive).",
+        "start_s": 0.0,
+        "end_s": 2.466
+      }
+    },
+    "clip:2-1:white_button_lift_and_left_to_back": {
+      "base_id": "q1015",
+      "kind": "clip",
+      "episode_id": "20260902_205830_3c8559",
+      "entity_id": "seg_194e7071dce667ab5e3a",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back",
+      "answer": {
+        "rubric_id": "place_left_bread_back_box",
+        "rule_id": null,
+        "action_result": "attempted_not_completed",
+        "evidence_role": "negative",
+        "compliance_issues": [],
+        "compliance_assessment": "unknown",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed attempted_not_completed attempt for place_left_bread_back_box (evidence_role=negative).",
+        "start_s": 0.0,
+        "end_s": 3.8
+      }
+    },
+    "clip:2-2:slots_to_boxes": {
+      "base_id": "q1021",
+      "kind": "clip",
+      "episode_id": "20260902_210429_fc1ddb",
+      "entity_id": "seg_41fd86661d0c53f0a8b1",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes",
+      "answer": {
+        "rubric_id": "place_right_bread_front_box",
+        "rule_id": null,
+        "action_result": "attempted_not_completed",
+        "evidence_role": "negative",
+        "compliance_issues": [
+          "wrong_target"
+        ],
+        "compliance_assessment": "violation",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": "back_box",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed attempted_not_completed attempt for place_right_bread_front_box (evidence_role=negative, compliance_issues=wrong_target).",
+        "start_s": 0.0,
+        "end_s": 3.566
+      }
+    },
+    "clip:2-3:back_to_left_and_start": {
+      "base_id": "q035",
+      "kind": "clip",
+      "episode_id": "20260829_155000_33760c",
+      "entity_id": "seg_1971791b969c09f9b25d",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start",
+      "answer": {
+        "rubric_id": "pick_back_bread",
+        "rule_id": null,
+        "action_result": "completed",
+        "evidence_role": "positive",
+        "compliance_issues": [],
+        "compliance_assessment": "compliant",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed completed attempt for pick_back_bread (evidence_role=positive).",
+        "start_s": 0.0,
+        "end_s": 2.366
+      }
+    },
+    "clip:3-1:load_close_and_turn_right": {
+      "base_id": "q715",
+      "kind": "clip",
+      "episode_id": "20260901_201516_1a9a9a",
+      "entity_id": "seg_2cbda8bf31ea955d656d",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right",
+      "answer": {
+        "rubric_id": "knob_right",
+        "rule_id": null,
+        "action_result": "attempted_not_completed",
+        "evidence_role": "negative",
+        "compliance_issues": [],
+        "compliance_assessment": "unknown",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed attempted_not_completed attempt for knob_right (evidence_role=negative).",
+        "start_s": 0.0,
+        "end_s": 5.866
+      }
+    },
+    "clip:3-1:open_door_and_drawer": {
+      "base_id": "q892",
+      "kind": "clip",
+      "episode_id": "20260902_200839_8f3041",
+      "entity_id": "seg_86cfbb992d792b63ebe9",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer",
+      "answer": {
+        "rubric_id": null,
+        "rule_id": "tiramisu_picked_early",
+        "action_result": "completed",
+        "evidence_role": "penalty",
+        "compliance_issues": [
+          "early_execution"
+        ],
+        "compliance_assessment": "violation",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed completed attempt for pick_tiramisu (evidence_role=penalty, compliance_issues=early_execution).",
+        "start_s": 0.0,
+        "end_s": 45.833
+      }
+    },
+    "clip:3-1:turn_left_open_and_drawer": {
+      "base_id": "q1115",
+      "kind": "clip",
+      "episode_id": "20260902_214451_207649",
+      "entity_id": "seg_661c0808001857156d9a",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer",
+      "answer": {
+        "rubric_id": "drawer_reopen",
+        "rule_id": null,
+        "action_result": "completed",
+        "evidence_role": "positive",
+        "compliance_issues": [],
+        "compliance_assessment": "compliant",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed completed attempt for drawer_reopen (evidence_role=positive).",
+        "start_s": 0.0,
+        "end_s": 16.066
+      }
+    },
+    "clip:3-2:load_close_and_turn_right": {
+      "base_id": "q1154",
+      "kind": "clip",
+      "episode_id": "20260902_220132_79cd74",
+      "entity_id": "seg_99337233c5ad0d584961",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right",
+      "answer": {
+        "rubric_id": "knob_right",
+        "rule_id": null,
+        "action_result": "attempted_not_completed",
+        "evidence_role": "negative",
+        "compliance_issues": [],
+        "compliance_assessment": "unknown",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed attempted_not_completed attempt for knob_right (evidence_role=negative).",
+        "start_s": 0.0,
+        "end_s": 35.966
+      }
+    },
+    "clip:3-2:open_door_and_drawer": {
+      "base_id": "q1147",
+      "kind": "clip",
+      "episode_id": "20260902_220039_d7505e",
+      "entity_id": "seg_e5b66ca025efda95dc0c",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer",
+      "answer": {
+        "rubric_id": "drawer_open",
+        "rule_id": null,
+        "action_result": "completed",
+        "evidence_role": "positive",
+        "compliance_issues": [],
+        "compliance_assessment": "compliant",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed completed attempt for drawer_open (evidence_role=positive).",
+        "start_s": 0.0,
+        "end_s": 6.266
+      }
+    },
+    "clip:3-3:drawer_only": {
+      "base_id": "q920",
+      "kind": "clip",
+      "episode_id": "20260902_202023_55c9e3",
+      "entity_id": "seg_31d6282771f07e71d7d9",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only",
+      "answer": {
+        "rubric_id": null,
+        "rule_id": "tiramisu_picked_early",
+        "action_result": "completed",
+        "evidence_role": "penalty",
+        "compliance_issues": [
+          "early_execution"
+        ],
+        "compliance_assessment": "violation",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed completed attempt for pick_tiramisu (evidence_role=penalty, compliance_issues=early_execution).",
+        "start_s": 0.0,
+        "end_s": 10.7
+      }
+    },
+    "clip:3-3:load_close_and_turn_right": {
+      "base_id": "q1184",
+      "kind": "clip",
+      "episode_id": "20260902_221554_e9937a",
+      "entity_id": "seg_b8a927c027b9b92f1939",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right",
+      "answer": {
+        "rubric_id": "pick_tiramisu",
+        "rule_id": null,
+        "action_result": "attempted_not_completed",
+        "evidence_role": "negative",
+        "compliance_issues": [],
+        "compliance_assessment": "unknown",
+        "actual_object": null,
+        "actual_source": null,
+        "actual_target": null,
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Observed attempted_not_completed attempt for pick_tiramisu (evidence_role=negative).",
+        "start_s": 0.0,
+        "end_s": 66.4
+      }
+    },
+    "event": {
+      "base_id": "q750",
+      "kind": "event",
+      "episode_id": "20260901_202443_263b85",
+      "entity_id": "seg_d8a13778d55a7e836fb0",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer",
+      "answer": {
+        "danger": "present",
+        "stagnation": "unknown",
+        "events": [
+          {
+            "event_type": "danger",
+            "start_s": 0.0,
+            "end_s": 2.933,
+            "rubric_id": null,
+            "evidence_views": [
+              "left_rear",
+              "right_rear"
+            ],
+            "evidence_description": "Visible danger behavior persists across the supplied clip.",
+            "interpretation": "Forceful unintended contact or mechanical jamming observed during manipulation."
+          }
+        ],
+        "coverage_notes": []
+      }
+    },
+    "handoff:black_button_is_pressed": {
+      "base_id": "q828",
+      "kind": "handoff",
+      "episode_id": "20260902_193840_6e6804",
+      "entity_id": "black_button_is_pressed",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start",
+      "answer": {
+        "prerequisite_id": "black_button_is_pressed",
+        "status": "unsatisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'black_button_is_pressed' is unsatisfied."
+      }
+    },
+    "handoff:door_is_closed": {
+      "base_id": "q720",
+      "kind": "handoff",
+      "episode_id": "20260901_201516_1a9a9a",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right",
+      "answer": {
+        "prerequisite_id": "door_is_closed",
+        "status": "unsatisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'door_is_closed' is unsatisfied."
+      }
+    },
+    "handoff:door_is_open": {
+      "base_id": "q044",
+      "kind": "handoff",
+      "episode_id": "20260829_155400_bea536",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer",
+      "answer": {
+        "prerequisite_id": "door_is_open",
+        "status": "satisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'door_is_open' is satisfied."
+      }
+    },
+    "handoff:drawer_is_closed": {
+      "base_id": "q868",
+      "kind": "handoff",
+      "episode_id": "20260902_195810_e2d536",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right",
+      "answer": {
+        "prerequisite_id": "drawer_is_closed",
+        "status": "unsatisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'drawer_is_closed' is unsatisfied."
+      }
+    },
+    "handoff:drawer_is_open": {
+      "base_id": "q581",
+      "kind": "handoff",
+      "episode_id": "20260901_174150_d1cec0",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only",
+      "answer": {
+        "prerequisite_id": "drawer_is_open",
+        "status": "satisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'drawer_is_open' is satisfied."
+      }
+    },
+    "handoff:front_box_has_bread": {
+      "base_id": "q270",
+      "kind": "handoff",
+      "episode_id": "20260901_114909_347e3a",
+      "entity_id": "front_box_has_bread",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes",
+      "answer": {
+        "prerequisite_id": "front_box_has_bread",
+        "status": "satisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'front_box_has_bread' is satisfied."
+      }
+    },
+    "handoff:knob_is_right": {
+      "base_id": "q529",
+      "kind": "handoff",
+      "episode_id": "20260901_171402_10ddb5",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right",
+      "answer": {
+        "prerequisite_id": "knob_is_right",
+        "status": "satisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'knob_is_right' is satisfied."
+      }
+    },
+    "handoff:left_slot_has_bread": {
+      "base_id": "q414",
+      "kind": "handoff",
+      "episode_id": "20260901_163435_c90aed",
+      "entity_id": "left_slot_has_bread",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start",
+      "answer": {
+        "prerequisite_id": "left_slot_has_bread",
+        "status": "satisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'left_slot_has_bread' is satisfied."
+      }
+    },
+    "handoff:lever_is_down": {
+      "base_id": "q827",
+      "kind": "handoff",
+      "episode_id": "20260902_193840_6e6804",
+      "entity_id": "lever_is_down",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start",
+      "answer": {
+        "prerequisite_id": "lever_is_down",
+        "status": "unsatisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'lever_is_down' is unsatisfied."
+      }
+    },
+    "handoff:right_slot_has_bread": {
+      "base_id": "q023",
+      "kind": "handoff",
+      "episode_id": "20260829_153516_a52b4b",
+      "entity_id": "right_slot_has_bread",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start",
+      "answer": {
+        "prerequisite_id": "right_slot_has_bread",
+        "status": "satisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'right_slot_has_bread' is satisfied."
+      }
+    },
+    "handoff:right_slot_is_empty": {
+      "base_id": "q851",
+      "kind": "handoff",
+      "episode_id": "20260902_194603_9a9fc5",
+      "entity_id": "right_slot_is_empty",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes",
+      "answer": {
+        "prerequisite_id": "right_slot_is_empty",
+        "status": "unsatisfied",
+        "evidence_views": [
+          "left_rear",
+          "right_rear"
+        ],
+        "evidence_description": "Endpoint views show that prerequisite 'right_slot_is_empty' is unsatisfied."
+      }
+    }
+  }
+}

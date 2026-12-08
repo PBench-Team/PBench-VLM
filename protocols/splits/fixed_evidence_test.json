@@ -1,0 +1,4990 @@
+{
+  "schema_version": "pbench-vlm-split-v1",
+  "name": "fixed_evidence_test",
+  "description": "Leak-isolated formal fixed-evidence test split (137 source episodes, 595 questions).",
+  "episode_count": 137,
+  "question_count": 595,
+  "excluded_exemplar_episode_ids": [
+    "20260829_153516_a52b4b",
+    "20260829_155000_33760c",
+    "20260829_155400_bea536",
+    "20260829_155428_02bfdb",
+    "20260829_160135_85b804",
+    "20260829_160205_9b7a95",
+    "20260830_155419_6fa9fc",
+    "20260830_162616_5815d5",
+    "20260830_162721_4b1079",
+    "20260830_163731_19dd70",
+    "20260830_163845_03b899",
+    "20260830_205113_214b50",
+    "20260830_205156_910bcb",
+    "20260830_214623_d5b8a4",
+    "20260901_111323_321809",
+    "20260901_114909_347e3a",
+    "20260901_115008_a49656",
+    "20260901_163022_7b2fdf",
+    "20260901_163435_c90aed",
+    "20260901_163728_efb8ba",
+    "20260901_164008_c834c5",
+    "20260901_164748_2127b9",
+    "20260901_164856_cc098a",
+    "20260901_171402_10ddb5",
+    "20260901_174150_d1cec0",
+    "20260901_185824_f39331",
+    "20260901_193743_799693",
+    "20260901_200519_9bde22",
+    "20260901_200951_d4f321",
+    "20260901_201057_4b7742",
+    "20260901_201516_1a9a9a",
+    "20260901_202003_57fe11",
+    "20260901_202032_e1cad3",
+    "20260901_202443_263b85",
+    "20260901_203144_44d8c1",
+    "20260902_191156_778a7e",
+    "20260902_191612_9943b1",
+    "20260902_192829_4e284d",
+    "20260902_193223_c36fdf",
+    "20260902_193708_f363a2",
+    "20260902_193840_6e6804",
+    "20260902_193934_d43755",
+    "20260902_194301_401960",
+    "20260902_194603_9a9fc5",
+    "20260902_194937_525940",
+    "20260902_195054_82627a",
+    "20260902_195144_0fd788",
+    "20260902_195605_a497a3",
+    "20260902_195810_e2d536",
+    "20260902_200116_82b538",
+    "20260902_200839_8f3041",
+    "20260902_201401_febac4",
+    "20260902_201433_9397d8",
+    "20260902_202023_55c9e3",
+    "20260902_202911_d55380",
+    "20260902_203301_5e3b8a",
+    "20260902_203432_672a3b",
+    "20260902_205322_ea1b94",
+    "20260902_205744_161444",
+    "20260902_205830_3c8559",
+    "20260902_210429_fc1ddb",
+    "20260902_210552_b25929",
+    "20260902_210808_0df3a8",
+    "20260902_214021_8d9e07",
+    "20260902_214330_b5dce2",
+    "20260902_214451_207649",
+    "20260902_215037_b41779",
+    "20260902_215215_e90ba9",
+    "20260902_215606_8dc5ed",
+    "20260902_220039_d7505e",
+    "20260902_220132_79cd74",
+    "20260902_220652_73d026",
+    "20260902_220751_97d260",
+    "20260902_221247_2f9ba8",
+    "20260902_221554_e9937a"
+  ],
+  "excluded_dev_episode_ids": [
+    "20260829_154148_21dd09",
+    "20260830_154551_6a03d7",
+    "20260902_205600_eb837f"
+  ],
+  "test_episode_ids": [
+    "20260829_152503_ca379f",
+    "20260829_152743_ace408",
+    "20260829_153143_30b669",
+    "20260830_154440_def23e",
+    "20260830_154646_c70118",
+    "20260830_161811_dce1a5",
+    "20260830_162038_a25775",
+    "20260830_162302_bc6e0e",
+    "20260830_162955_4e09fb",
+    "20260830_163325_75df6a",
+    "20260830_165316_150c69",
+    "20260830_165415_814658",
+    "20260830_165456_98b716",
+    "20260830_170553_9405f2",
+    "20260830_204153_c3cf79",
+    "20260830_204410_dbd523",
+    "20260830_204647_2ed79b",
+    "20260830_205549_9e0261",
+    "20260830_210223_a91fc4",
+    "20260830_213204_fd4821",
+    "20260830_213435_d9db7a",
+    "20260830_213741_bedec9",
+    "20260830_214212_df8c63",
+    "20260830_215043_9528c6",
+    "20260830_223435_22368a",
+    "20260901_111039_d3280a",
+    "20260901_111706_e75002",
+    "20260901_112024_36f573",
+    "20260901_115239_cba2cc",
+    "20260901_121423_4e652e",
+    "20260901_121829_f99302",
+    "20260901_122241_3414f5",
+    "20260901_123456_de800b",
+    "20260901_124610_4561ab",
+    "20260901_124803_e8f684",
+    "20260901_125459_ddb6ac",
+    "20260901_125756_246a1b",
+    "20260901_130557_bb8735",
+    "20260901_130948_3dd40b",
+    "20260901_131338_35b2b8",
+    "20260901_131811_aae1b8",
+    "20260901_132547_0f461c",
+    "20260901_132918_6e28b4",
+    "20260901_133118_e357ef",
+    "20260901_161227_84d15f",
+    "20260901_161424_f02b63",
+    "20260901_161706_901f74",
+    "20260901_162049_4a47b8",
+    "20260901_162230_1af554",
+    "20260901_162401_90f12d",
+    "20260901_162724_98ca58",
+    "20260901_162848_659bb6",
+    "20260901_163548_43f2a3",
+    "20260901_163817_2468f3",
+    "20260901_164050_1df297",
+    "20260901_164553_2fbf91",
+    "20260901_165212_1af728",
+    "20260901_165540_ea5ae3",
+    "20260901_165808_4ddc99",
+    "20260901_170309_a00fdd",
+    "20260901_170515_69c2c3",
+    "20260901_170632_67e1b8",
+    "20260901_170838_fd9dc9",
+    "20260901_171009_b1d7a2",
+    "20260901_171117_a102cb",
+    "20260901_171325_f7de0f",
+    "20260901_171450_ab99cc",
+    "20260901_171925_68ba0d",
+    "20260901_172156_5ca148",
+    "20260901_172546_50b71d",
+    "20260901_172751_90e80b",
+    "20260901_173625_215dd3",
+    "20260901_173713_4c8203",
+    "20260901_173913_06eb96",
+    "20260901_174001_27a644",
+    "20260901_174220_39736b",
+    "20260901_185704_b3d4d9",
+    "20260901_185837_35795b",
+    "20260901_190533_9ca6d2",
+    "20260901_191149_709c49",
+    "20260901_191415_437128",
+    "20260901_191726_d7c822",
+    "20260901_192124_c8622a",
+    "20260901_192253_b0772e",
+    "20260901_192448_aff9d4",
+    "20260901_193511_72d121",
+    "20260901_194044_ca9243",
+    "20260901_194614_d0a1df",
+    "20260901_194807_9d0372",
+    "20260901_195627_5bc57c",
+    "20260901_200037_cb05ba",
+    "20260901_200330_c541d9",
+    "20260901_201410_1ce003",
+    "20260901_201701_f92253",
+    "20260901_201807_534c20",
+    "20260901_202416_ca4e6c",
+    "20260901_202521_863714",
+    "20260901_202548_4fb01d",
+    "20260901_202605_1b86d3",
+    "20260901_202925_cb5528",
+    "20260901_203044_504a11",
+    "20260902_191347_665f1e",
+    "20260902_191951_ba9b1a",
+    "20260902_192310_9f935a",
+    "20260902_192453_3ed679",
+    "20260902_193055_fa977f",
+    "20260902_194412_aaa03c",
+    "20260902_195942_385977",
+    "20260902_200512_aaad04",
+    "20260902_201322_03a32b",
+    "20260902_201336_06b6b2",
+    "20260902_201856_fa1bfc",
+    "20260902_202128_ebdc14",
+    "20260902_202737_585903",
+    "20260902_203007_353d40",
+    "20260902_203614_2e61ae",
+    "20260902_204121_2a6863",
+    "20260902_204310_43f597",
+    "20260902_204501_13eac0",
+    "20260902_204659_c773c3",
+    "20260902_205229_e45849",
+    "20260902_205510_97d370",
+    "20260902_210943_7f81f8",
+    "20260902_211340_a4887b",
+    "20260902_211635_b9305c",
+    "20260902_211905_baccd5",
+    "20260902_212115_04c98a",
+    "20260902_212549_c6dd9c",
+    "20260902_212706_8f5a7e",
+    "20260902_213441_15b86d",
+    "20260902_213736_2c6880",
+    "20260902_213838_3d2a2a",
+    "20260902_214240_cf22a4",
+    "20260902_215424_99ac7a",
+    "20260902_220951_c0d68a",
+    "20260902_221059_c32286",
+    "20260902_221457_b5a922"
+  ],
+  "questions": [
+    {
+      "base_id": "q002",
+      "kind": "clip",
+      "episode_id": "20260829_152503_ca379f",
+      "entity_id": "seg_187c86b06f4d269adfda",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q003",
+      "kind": "clip",
+      "episode_id": "20260829_152503_ca379f",
+      "entity_id": "seg_ebedc4a8f95815fabd31",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q005",
+      "kind": "clip",
+      "episode_id": "20260829_152743_ace408",
+      "entity_id": "seg_0a0e5bade546d10884ad",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q006",
+      "kind": "clip",
+      "episode_id": "20260829_152743_ace408",
+      "entity_id": "seg_13448f86e510ef2112e7",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q007",
+      "kind": "clip",
+      "episode_id": "20260829_152743_ace408",
+      "entity_id": "seg_34a68d2e0e059c0058a9",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q008",
+      "kind": "clip",
+      "episode_id": "20260829_152743_ace408",
+      "entity_id": "seg_4a9b10f60609511d2da7",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q009",
+      "kind": "clip",
+      "episode_id": "20260829_152743_ace408",
+      "entity_id": "seg_65fd7eec1631a3480745",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q010",
+      "kind": "clip",
+      "episode_id": "20260829_152743_ace408",
+      "entity_id": "seg_94ab51e28130aafbf606",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q011",
+      "kind": "clip",
+      "episode_id": "20260829_152743_ace408",
+      "entity_id": "seg_da2ab68a25c9ae712623",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q012",
+      "kind": "clip",
+      "episode_id": "20260829_152743_ace408",
+      "entity_id": "seg_e9e983e5fcddc7e0e3e6",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q014",
+      "kind": "clip",
+      "episode_id": "20260829_153143_30b669",
+      "entity_id": "seg_049157d656e4e4dbae6c",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q015",
+      "kind": "clip",
+      "episode_id": "20260829_153143_30b669",
+      "entity_id": "seg_5d3dadac061ea22e7ae0",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q016",
+      "kind": "clip",
+      "episode_id": "20260829_153143_30b669",
+      "entity_id": "seg_89ea43ca86927db7ed93",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q017",
+      "kind": "clip",
+      "episode_id": "20260829_153143_30b669",
+      "entity_id": "seg_baa0ecaec55ddd0fc15e",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q068",
+      "kind": "clip",
+      "episode_id": "20260830_154440_def23e",
+      "entity_id": "seg_5a75cdac7166a7cafbbb",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q069",
+      "kind": "clip",
+      "episode_id": "20260830_154440_def23e",
+      "entity_id": "seg_5b987ee5f5f791b8dbbc",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q070",
+      "kind": "clip",
+      "episode_id": "20260830_154440_def23e",
+      "entity_id": "seg_ec3305f85ff5bf5bf642",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q076",
+      "kind": "clip",
+      "episode_id": "20260830_154646_c70118",
+      "entity_id": "seg_035a5e4b962c0ac9c59a",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q077",
+      "kind": "clip",
+      "episode_id": "20260830_154646_c70118",
+      "entity_id": "seg_a1d3cb68b9d39f60402b",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q078",
+      "kind": "clip",
+      "episode_id": "20260830_154646_c70118",
+      "entity_id": "seg_aca3516d1fbebf5aaad0",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q087",
+      "kind": "clip",
+      "episode_id": "20260830_161811_dce1a5",
+      "entity_id": "seg_041d016795ec30eae82f",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q088",
+      "kind": "clip",
+      "episode_id": "20260830_161811_dce1a5",
+      "entity_id": "seg_184c0abfd92f97a3d52e",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q090",
+      "kind": "clip",
+      "episode_id": "20260830_162038_a25775",
+      "entity_id": "seg_142d1a35fe3ddac50949",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q091",
+      "kind": "clip",
+      "episode_id": "20260830_162038_a25775",
+      "entity_id": "seg_52b0cc0ba98e75c95d1e",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q092",
+      "kind": "clip",
+      "episode_id": "20260830_162038_a25775",
+      "entity_id": "seg_65fa7f6d92ee9dfce47b",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q093",
+      "kind": "clip",
+      "episode_id": "20260830_162038_a25775",
+      "entity_id": "seg_7f0f794256d93467047b",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q094",
+      "kind": "clip",
+      "episode_id": "20260830_162038_a25775",
+      "entity_id": "seg_87724ea25628d4d5c3c4",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q095",
+      "kind": "clip",
+      "episode_id": "20260830_162038_a25775",
+      "entity_id": "seg_95a9478efff7c787d6a2",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q096",
+      "kind": "clip",
+      "episode_id": "20260830_162038_a25775",
+      "entity_id": "seg_a633320bf2d1ff76d639",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q097",
+      "kind": "clip",
+      "episode_id": "20260830_162038_a25775",
+      "entity_id": "seg_c3119c3ddaa80ede6c8b",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q099",
+      "kind": "clip",
+      "episode_id": "20260830_162302_bc6e0e",
+      "entity_id": "seg_03dc98d854a6117d2529",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q100",
+      "kind": "clip",
+      "episode_id": "20260830_162302_bc6e0e",
+      "entity_id": "seg_22b3041a09c85e380d59",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q101",
+      "kind": "clip",
+      "episode_id": "20260830_162302_bc6e0e",
+      "entity_id": "seg_979eb5dbb806f90f024a",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q102",
+      "kind": "clip",
+      "episode_id": "20260830_162302_bc6e0e",
+      "entity_id": "seg_aa7407fd59b456a411af",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q1037",
+      "kind": "clip",
+      "episode_id": "20260902_210943_7f81f8",
+      "entity_id": "seg_0b0453625a614359f867",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q1038",
+      "kind": "clip",
+      "episode_id": "20260902_210943_7f81f8",
+      "entity_id": "seg_41aa82a512d02faf6fda",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q1039",
+      "kind": "clip",
+      "episode_id": "20260902_210943_7f81f8",
+      "entity_id": "seg_60b5b0b6a089361f109d",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q1040",
+      "kind": "clip",
+      "episode_id": "20260902_210943_7f81f8",
+      "entity_id": "seg_67073b357111344328e7",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q1041",
+      "kind": "handoff",
+      "episode_id": "20260902_210943_7f81f8",
+      "entity_id": "front_box_has_bread",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q1042",
+      "kind": "handoff",
+      "episode_id": "20260902_210943_7f81f8",
+      "entity_id": "right_slot_is_empty",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q1044",
+      "kind": "clip",
+      "episode_id": "20260902_211340_a4887b",
+      "entity_id": "seg_1874b846d3e6e68cca1b",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1045",
+      "kind": "event",
+      "episode_id": "20260902_211340_a4887b",
+      "entity_id": "seg_2b43c64a5de3111a4f93",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1046",
+      "kind": "clip",
+      "episode_id": "20260902_211340_a4887b",
+      "entity_id": "seg_374b13f510adfcecf999",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1047",
+      "kind": "clip",
+      "episode_id": "20260902_211340_a4887b",
+      "entity_id": "seg_6f07418584e2c5171aa6",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1049",
+      "kind": "clip",
+      "episode_id": "20260902_211635_b9305c",
+      "entity_id": "seg_03a0170d544f6c6f654c",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1050",
+      "kind": "clip",
+      "episode_id": "20260902_211635_b9305c",
+      "entity_id": "seg_567d0a25be1fba17380d",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1051",
+      "kind": "clip",
+      "episode_id": "20260902_211635_b9305c",
+      "entity_id": "seg_5720ef988f1073d0d483",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1052",
+      "kind": "clip",
+      "episode_id": "20260902_211635_b9305c",
+      "entity_id": "seg_661680736c85b6c9d773",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1054",
+      "kind": "clip",
+      "episode_id": "20260902_211905_baccd5",
+      "entity_id": "seg_4cb4870db652df72f377",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1055",
+      "kind": "clip",
+      "episode_id": "20260902_211905_baccd5",
+      "entity_id": "seg_904e72c08768f6cb8a1a",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1056",
+      "kind": "clip",
+      "episode_id": "20260902_211905_baccd5",
+      "entity_id": "seg_b626bfa725f328f45760",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1057",
+      "kind": "clip",
+      "episode_id": "20260902_211905_baccd5",
+      "entity_id": "seg_f2e81e2deeb8e7cbc6db",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1059",
+      "kind": "clip",
+      "episode_id": "20260902_212115_04c98a",
+      "entity_id": "seg_57f3ba4a457dca8f7407",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1060",
+      "kind": "clip",
+      "episode_id": "20260902_212115_04c98a",
+      "entity_id": "seg_715f6a728ed6f46a4e33",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1061",
+      "kind": "clip",
+      "episode_id": "20260902_212115_04c98a",
+      "entity_id": "seg_7d48912636a6162107a6",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1062",
+      "kind": "clip",
+      "episode_id": "20260902_212115_04c98a",
+      "entity_id": "seg_bc6b0093c2734aa3f668",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1063",
+      "kind": "clip",
+      "episode_id": "20260902_212115_04c98a",
+      "entity_id": "seg_d1d60dfe99a5a2435d94",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q1065",
+      "kind": "clip",
+      "episode_id": "20260902_212549_c6dd9c",
+      "entity_id": "seg_6e446eeb0793d32214ca",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1066",
+      "kind": "clip",
+      "episode_id": "20260902_212549_c6dd9c",
+      "entity_id": "seg_ba8b22ddd8f5861274f7",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1067",
+      "kind": "handoff",
+      "episode_id": "20260902_212549_c6dd9c",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1068",
+      "kind": "handoff",
+      "episode_id": "20260902_212549_c6dd9c",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1070",
+      "kind": "clip",
+      "episode_id": "20260902_212706_8f5a7e",
+      "entity_id": "seg_729e2cda20c988e8c0f8",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1071",
+      "kind": "clip",
+      "episode_id": "20260902_212706_8f5a7e",
+      "entity_id": "seg_9c1e9d8f1b115f4e9029",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1072",
+      "kind": "clip",
+      "episode_id": "20260902_212706_8f5a7e",
+      "entity_id": "seg_ae237e2a48b97157fa52",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1073",
+      "kind": "clip",
+      "episode_id": "20260902_212706_8f5a7e",
+      "entity_id": "seg_cb8136fe0795ba1bfa60",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1074",
+      "kind": "clip",
+      "episode_id": "20260902_212706_8f5a7e",
+      "entity_id": "seg_ee78ada4b4be535bc322",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1075",
+      "kind": "handoff",
+      "episode_id": "20260902_212706_8f5a7e",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1076",
+      "kind": "handoff",
+      "episode_id": "20260902_212706_8f5a7e",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1077",
+      "kind": "handoff",
+      "episode_id": "20260902_212706_8f5a7e",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1079",
+      "kind": "clip",
+      "episode_id": "20260902_213441_15b86d",
+      "entity_id": "seg_277085a3ffbdf5b81daa",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q1080",
+      "kind": "clip",
+      "episode_id": "20260902_213441_15b86d",
+      "entity_id": "seg_76fbecdc94e77bbbe0f4",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q1081",
+      "kind": "clip",
+      "episode_id": "20260902_213441_15b86d",
+      "entity_id": "seg_d397ee3ecd439b7f07a6",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q1083",
+      "kind": "clip",
+      "episode_id": "20260902_213736_2c6880",
+      "entity_id": "seg_5b4167d4659d101ae7e8",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1084",
+      "kind": "clip",
+      "episode_id": "20260902_213736_2c6880",
+      "entity_id": "seg_e17aebaeb9b8c7118832",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1085",
+      "kind": "handoff",
+      "episode_id": "20260902_213736_2c6880",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1086",
+      "kind": "handoff",
+      "episode_id": "20260902_213736_2c6880",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1088",
+      "kind": "clip",
+      "episode_id": "20260902_213838_3d2a2a",
+      "entity_id": "seg_35bbdfd430557dcc4ac1",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1089",
+      "kind": "clip",
+      "episode_id": "20260902_213838_3d2a2a",
+      "entity_id": "seg_81438edce0686d9ad33a",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1090",
+      "kind": "clip",
+      "episode_id": "20260902_213838_3d2a2a",
+      "entity_id": "seg_aff6afc9266c3cb4788b",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1091",
+      "kind": "clip",
+      "episode_id": "20260902_213838_3d2a2a",
+      "entity_id": "seg_cfff1dd4fb8bc301f006",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1092",
+      "kind": "clip",
+      "episode_id": "20260902_213838_3d2a2a",
+      "entity_id": "seg_f0e7490d41360c7d02fe",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1093",
+      "kind": "handoff",
+      "episode_id": "20260902_213838_3d2a2a",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1094",
+      "kind": "handoff",
+      "episode_id": "20260902_213838_3d2a2a",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1095",
+      "kind": "handoff",
+      "episode_id": "20260902_213838_3d2a2a",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1101",
+      "kind": "clip",
+      "episode_id": "20260902_214240_cf22a4",
+      "entity_id": "seg_bf90e92c2f87e52eef22",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1102",
+      "kind": "clip",
+      "episode_id": "20260902_214240_cf22a4",
+      "entity_id": "seg_e4980d81c73d8ec40d97",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1103",
+      "kind": "handoff",
+      "episode_id": "20260902_214240_cf22a4",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1104",
+      "kind": "handoff",
+      "episode_id": "20260902_214240_cf22a4",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1132",
+      "kind": "clip",
+      "episode_id": "20260902_215424_99ac7a",
+      "entity_id": "seg_3087c81569a501835bd1",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1133",
+      "kind": "clip",
+      "episode_id": "20260902_215424_99ac7a",
+      "entity_id": "seg_7d8510be636288b3d633",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1134",
+      "kind": "handoff",
+      "episode_id": "20260902_215424_99ac7a",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q1135",
+      "kind": "handoff",
+      "episode_id": "20260902_215424_99ac7a",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q117",
+      "kind": "clip",
+      "episode_id": "20260830_162955_4e09fb",
+      "entity_id": "seg_34051d6ae91d36b50de5",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q1170",
+      "kind": "clip",
+      "episode_id": "20260902_220951_c0d68a",
+      "entity_id": "seg_ab24d9a4ee4dbbe7430c",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q1171",
+      "kind": "handoff",
+      "episode_id": "20260902_220951_c0d68a",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q1173",
+      "kind": "clip",
+      "episode_id": "20260902_221059_c32286",
+      "entity_id": "seg_2daafd218a6027d532b9",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q1174",
+      "kind": "clip",
+      "episode_id": "20260902_221059_c32286",
+      "entity_id": "seg_bc9bd2a6fcbe3dcfeaa9",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q118",
+      "kind": "clip",
+      "episode_id": "20260830_162955_4e09fb",
+      "entity_id": "seg_39588d70822a6ded3248",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q1180",
+      "kind": "clip",
+      "episode_id": "20260902_221457_b5a922",
+      "entity_id": "seg_435ebe987584b5bfff46",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q1181",
+      "kind": "handoff",
+      "episode_id": "20260902_221457_b5a922",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q119",
+      "kind": "clip",
+      "episode_id": "20260830_162955_4e09fb",
+      "entity_id": "seg_5a0883aa8cec3124f204",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q120",
+      "kind": "clip",
+      "episode_id": "20260830_162955_4e09fb",
+      "entity_id": "seg_b1ebab2317a0585a878a",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q121",
+      "kind": "handoff",
+      "episode_id": "20260830_162955_4e09fb",
+      "entity_id": "front_box_has_bread",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q122",
+      "kind": "handoff",
+      "episode_id": "20260830_162955_4e09fb",
+      "entity_id": "right_slot_is_empty",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q124",
+      "kind": "clip",
+      "episode_id": "20260830_163325_75df6a",
+      "entity_id": "seg_99a9af67229d2d9327e3",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q125",
+      "kind": "clip",
+      "episode_id": "20260830_163325_75df6a",
+      "entity_id": "seg_9c12a7d5320db2bc76c6",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q126",
+      "kind": "clip",
+      "episode_id": "20260830_163325_75df6a",
+      "entity_id": "seg_c161dedf774ff1e8a9af",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q127",
+      "kind": "clip",
+      "episode_id": "20260830_163325_75df6a",
+      "entity_id": "seg_e3cdce5f95727261d7bd",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q142",
+      "kind": "clip",
+      "episode_id": "20260830_165316_150c69",
+      "entity_id": "seg_203483450fc100281cfc",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q143",
+      "kind": "clip",
+      "episode_id": "20260830_165316_150c69",
+      "entity_id": "seg_5ec60cd5e7ba8a0f18a7",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q144",
+      "kind": "clip",
+      "episode_id": "20260830_165316_150c69",
+      "entity_id": "seg_696bd1b7c53fa386d250",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q145",
+      "kind": "clip",
+      "episode_id": "20260830_165316_150c69",
+      "entity_id": "seg_e811a9fe27a386991619",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q146",
+      "kind": "handoff",
+      "episode_id": "20260830_165316_150c69",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q147",
+      "kind": "handoff",
+      "episode_id": "20260830_165316_150c69",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q149",
+      "kind": "clip",
+      "episode_id": "20260830_165415_814658",
+      "entity_id": "seg_0f577f23c19187d72ad6",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q150",
+      "kind": "clip",
+      "episode_id": "20260830_165415_814658",
+      "entity_id": "seg_50ad22c1939a0d0d6a28",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q151",
+      "kind": "clip",
+      "episode_id": "20260830_165415_814658",
+      "entity_id": "seg_d47816d7b28e4aed8e42",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q152",
+      "kind": "handoff",
+      "episode_id": "20260830_165415_814658",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q153",
+      "kind": "handoff",
+      "episode_id": "20260830_165415_814658",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q154",
+      "kind": "handoff",
+      "episode_id": "20260830_165415_814658",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q156",
+      "kind": "clip",
+      "episode_id": "20260830_165456_98b716",
+      "entity_id": "seg_219be74b2f358abbd8ec",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q157",
+      "kind": "clip",
+      "episode_id": "20260830_165456_98b716",
+      "entity_id": "seg_6fe8ca6a374f8d649f6b",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q158",
+      "kind": "clip",
+      "episode_id": "20260830_165456_98b716",
+      "entity_id": "seg_e9281881c06354f2944a",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q160",
+      "kind": "clip",
+      "episode_id": "20260830_170553_9405f2",
+      "entity_id": "seg_6080cf2d20a579b7a9d8",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q161",
+      "kind": "clip",
+      "episode_id": "20260830_170553_9405f2",
+      "entity_id": "seg_e949bf8138c126939b9f",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q162",
+      "kind": "handoff",
+      "episode_id": "20260830_170553_9405f2",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q163",
+      "kind": "handoff",
+      "episode_id": "20260830_170553_9405f2",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q164",
+      "kind": "handoff",
+      "episode_id": "20260830_170553_9405f2",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q166",
+      "kind": "clip",
+      "episode_id": "20260830_204153_c3cf79",
+      "entity_id": "seg_4c31fbc4a8823765ce00",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q167",
+      "kind": "clip",
+      "episode_id": "20260830_204153_c3cf79",
+      "entity_id": "seg_9428b08726a37461f4b4",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q169",
+      "kind": "clip",
+      "episode_id": "20260830_204410_dbd523",
+      "entity_id": "seg_3c8e299b4b937b9b24e6",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q170",
+      "kind": "clip",
+      "episode_id": "20260830_204410_dbd523",
+      "entity_id": "seg_4842d82a3d0737bb6658",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q171",
+      "kind": "clip",
+      "episode_id": "20260830_204410_dbd523",
+      "entity_id": "seg_8a6abe8f5c79a189931b",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q172",
+      "kind": "clip",
+      "episode_id": "20260830_204410_dbd523",
+      "entity_id": "seg_8c50350264b7c784a2ec",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q173",
+      "kind": "clip",
+      "episode_id": "20260830_204410_dbd523",
+      "entity_id": "seg_bb64d5f5af3aaa14dd9f",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q174",
+      "kind": "clip",
+      "episode_id": "20260830_204410_dbd523",
+      "entity_id": "seg_c6a2ab82e7645392ada9",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q175",
+      "kind": "clip",
+      "episode_id": "20260830_204410_dbd523",
+      "entity_id": "seg_f45fb7520e0cfe632ea8",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q176",
+      "kind": "clip",
+      "episode_id": "20260830_204410_dbd523",
+      "entity_id": "seg_fe083ff8cce9bc7f4d2e",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q178",
+      "kind": "clip",
+      "episode_id": "20260830_204647_2ed79b",
+      "entity_id": "seg_2ee21b46b2d836bff69e",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q179",
+      "kind": "clip",
+      "episode_id": "20260830_204647_2ed79b",
+      "entity_id": "seg_c851978efd6a4b74eb80",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q180",
+      "kind": "clip",
+      "episode_id": "20260830_204647_2ed79b",
+      "entity_id": "seg_e39a087fc39356c637cb",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q181",
+      "kind": "clip",
+      "episode_id": "20260830_204647_2ed79b",
+      "entity_id": "seg_e71fe0acdd2fed66fa88",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q197",
+      "kind": "event",
+      "episode_id": "20260830_205549_9e0261",
+      "entity_id": "seg_7af4f0e289969fadd167",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q198",
+      "kind": "clip",
+      "episode_id": "20260830_205549_9e0261",
+      "entity_id": "seg_85fb2ddd756d08728708",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q199",
+      "kind": "clip",
+      "episode_id": "20260830_205549_9e0261",
+      "entity_id": "seg_e85a3c143e263c827d00",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q200",
+      "kind": "handoff",
+      "episode_id": "20260830_205549_9e0261",
+      "entity_id": "front_box_has_bread",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q201",
+      "kind": "handoff",
+      "episode_id": "20260830_205549_9e0261",
+      "entity_id": "right_slot_is_empty",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q203",
+      "kind": "event",
+      "episode_id": "20260830_210223_a91fc4",
+      "entity_id": "seg_70b17a0f214b509ba6d0",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q205",
+      "kind": "clip",
+      "episode_id": "20260830_213204_fd4821",
+      "entity_id": "seg_1913aa79451874e7d7c1",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q206",
+      "kind": "clip",
+      "episode_id": "20260830_213204_fd4821",
+      "entity_id": "seg_3ae3d596b887783586d1",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q208",
+      "kind": "clip",
+      "episode_id": "20260830_213435_d9db7a",
+      "entity_id": "seg_19801836df627de77957",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q209",
+      "kind": "clip",
+      "episode_id": "20260830_213435_d9db7a",
+      "entity_id": "seg_3c11580fe40dc3fe245d",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q210",
+      "kind": "clip",
+      "episode_id": "20260830_213435_d9db7a",
+      "entity_id": "seg_447b2f8ef053e0a21396",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q211",
+      "kind": "clip",
+      "episode_id": "20260830_213435_d9db7a",
+      "entity_id": "seg_46985f996962fe1219ce",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q212",
+      "kind": "clip",
+      "episode_id": "20260830_213435_d9db7a",
+      "entity_id": "seg_5a46a6d70d7a4da5c7a5",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q213",
+      "kind": "clip",
+      "episode_id": "20260830_213435_d9db7a",
+      "entity_id": "seg_5fbd6f8dbc3b67491f0b",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q214",
+      "kind": "clip",
+      "episode_id": "20260830_213435_d9db7a",
+      "entity_id": "seg_6e34e95940c0ec71c0ce",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q215",
+      "kind": "clip",
+      "episode_id": "20260830_213435_d9db7a",
+      "entity_id": "seg_e16fed6174a72c3b82f5",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q217",
+      "kind": "clip",
+      "episode_id": "20260830_213741_bedec9",
+      "entity_id": "seg_2b28005ed7aa465e1bbc",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q218",
+      "kind": "clip",
+      "episode_id": "20260830_213741_bedec9",
+      "entity_id": "seg_816f7ffeacc315fb29de",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q219",
+      "kind": "clip",
+      "episode_id": "20260830_213741_bedec9",
+      "entity_id": "seg_8d2fc7dafffe6f41050e",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q220",
+      "kind": "clip",
+      "episode_id": "20260830_213741_bedec9",
+      "entity_id": "seg_d8b37558fdee802b427e",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q222",
+      "kind": "clip",
+      "episode_id": "20260830_214212_df8c63",
+      "entity_id": "seg_2ff9bd326781b08eae6c",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q223",
+      "kind": "event",
+      "episode_id": "20260830_214212_df8c63",
+      "entity_id": "seg_779e163ba42fb1b9944f",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q224",
+      "kind": "clip",
+      "episode_id": "20260830_214212_df8c63",
+      "entity_id": "seg_91d9fed2c21fb5aa076f",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q225",
+      "kind": "clip",
+      "episode_id": "20260830_214212_df8c63",
+      "entity_id": "seg_9284de8f87def3a235bb",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q226",
+      "kind": "clip",
+      "episode_id": "20260830_214212_df8c63",
+      "entity_id": "seg_cf71cc40563981596e7a",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q234",
+      "kind": "clip",
+      "episode_id": "20260830_215043_9528c6",
+      "entity_id": "seg_13b32ae51629e7a5f655",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q235",
+      "kind": "clip",
+      "episode_id": "20260830_215043_9528c6",
+      "entity_id": "seg_464570b7cbd88c84570a",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q236",
+      "kind": "clip",
+      "episode_id": "20260830_215043_9528c6",
+      "entity_id": "seg_471f5bc96982762cd65b",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q237",
+      "kind": "clip",
+      "episode_id": "20260830_215043_9528c6",
+      "entity_id": "seg_6e7893b52fd08a36c3cc",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q238",
+      "kind": "clip",
+      "episode_id": "20260830_215043_9528c6",
+      "entity_id": "seg_901aba6a65b4ef044997",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q239",
+      "kind": "clip",
+      "episode_id": "20260830_215043_9528c6",
+      "entity_id": "seg_c7cbe47f6b5850dbe965",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q241",
+      "kind": "clip",
+      "episode_id": "20260830_223435_22368a",
+      "entity_id": "seg_daf1503c5cde4d4601b1",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q242",
+      "kind": "clip",
+      "episode_id": "20260830_223435_22368a",
+      "entity_id": "seg_f5ffedca81c45b492419",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q243",
+      "kind": "handoff",
+      "episode_id": "20260830_223435_22368a",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q244",
+      "kind": "handoff",
+      "episode_id": "20260830_223435_22368a",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q246",
+      "kind": "clip",
+      "episode_id": "20260901_111039_d3280a",
+      "entity_id": "seg_1617fa48b9b886b6b691",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q257",
+      "kind": "clip",
+      "episode_id": "20260901_111706_e75002",
+      "entity_id": "seg_1d6641ff7ac5148a0806",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q258",
+      "kind": "clip",
+      "episode_id": "20260901_111706_e75002",
+      "entity_id": "seg_64460a31c95050559b50",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q259",
+      "kind": "clip",
+      "episode_id": "20260901_111706_e75002",
+      "entity_id": "seg_b515c2aa0dd0af674a82",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q260",
+      "kind": "clip",
+      "episode_id": "20260901_111706_e75002",
+      "entity_id": "seg_b5c049f3fe61db7fff4d",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q262",
+      "kind": "event",
+      "episode_id": "20260901_112024_36f573",
+      "entity_id": "seg_6f94305b0a5ef24e69a9",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q263",
+      "kind": "clip",
+      "episode_id": "20260901_112024_36f573",
+      "entity_id": "seg_e182aae6a61928c84e8b",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q264",
+      "kind": "handoff",
+      "episode_id": "20260901_112024_36f573",
+      "entity_id": "left_slot_has_bread",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q265",
+      "kind": "handoff",
+      "episode_id": "20260901_112024_36f573",
+      "entity_id": "lever_is_down",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q266",
+      "kind": "handoff",
+      "episode_id": "20260901_112024_36f573",
+      "entity_id": "black_button_is_pressed",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q278",
+      "kind": "clip",
+      "episode_id": "20260901_115239_cba2cc",
+      "entity_id": "seg_99480e19e05bcbc1c689",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q279",
+      "kind": "clip",
+      "episode_id": "20260901_115239_cba2cc",
+      "entity_id": "seg_d2255d4dc5da2e63191a",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q280",
+      "kind": "clip",
+      "episode_id": "20260901_115239_cba2cc",
+      "entity_id": "seg_d86f3ea6781bfcfdf277",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q282",
+      "kind": "clip",
+      "episode_id": "20260901_121423_4e652e",
+      "entity_id": "seg_9ea9d5485c72b8d57c35",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q283",
+      "kind": "handoff",
+      "episode_id": "20260901_121423_4e652e",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q284",
+      "kind": "handoff",
+      "episode_id": "20260901_121423_4e652e",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q286",
+      "kind": "clip",
+      "episode_id": "20260901_121829_f99302",
+      "entity_id": "seg_7eaa009b03c75cf496dc",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q287",
+      "kind": "clip",
+      "episode_id": "20260901_121829_f99302",
+      "entity_id": "seg_8c6e0aa0e966317a8081",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q288",
+      "kind": "handoff",
+      "episode_id": "20260901_121829_f99302",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q289",
+      "kind": "handoff",
+      "episode_id": "20260901_121829_f99302",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q291",
+      "kind": "event",
+      "episode_id": "20260901_122241_3414f5",
+      "entity_id": "seg_40ce706bd8a963a32a98",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q292",
+      "kind": "clip",
+      "episode_id": "20260901_122241_3414f5",
+      "entity_id": "seg_a6862511422c71aca8bc",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q293",
+      "kind": "handoff",
+      "episode_id": "20260901_122241_3414f5",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q295",
+      "kind": "clip",
+      "episode_id": "20260901_123456_de800b",
+      "entity_id": "seg_4980a99608d6d2a1aa4d",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q296",
+      "kind": "clip",
+      "episode_id": "20260901_123456_de800b",
+      "entity_id": "seg_99576d8f01c86c8870b5",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q297",
+      "kind": "clip",
+      "episode_id": "20260901_123456_de800b",
+      "entity_id": "seg_d38495f862b8f2fa38a4",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q298",
+      "kind": "handoff",
+      "episode_id": "20260901_123456_de800b",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q299",
+      "kind": "handoff",
+      "episode_id": "20260901_123456_de800b",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q301",
+      "kind": "clip",
+      "episode_id": "20260901_124610_4561ab",
+      "entity_id": "seg_0fa4b89b28a162b3a61b",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q302",
+      "kind": "clip",
+      "episode_id": "20260901_124610_4561ab",
+      "entity_id": "seg_b2f52867a2c489e419a7",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q303",
+      "kind": "clip",
+      "episode_id": "20260901_124610_4561ab",
+      "entity_id": "seg_ccc602109cd99f8dd952",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q304",
+      "kind": "clip",
+      "episode_id": "20260901_124610_4561ab",
+      "entity_id": "seg_e3343f39ed7e024e694e",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q305",
+      "kind": "handoff",
+      "episode_id": "20260901_124610_4561ab",
+      "entity_id": "left_slot_has_bread",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q306",
+      "kind": "handoff",
+      "episode_id": "20260901_124610_4561ab",
+      "entity_id": "lever_is_down",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q307",
+      "kind": "handoff",
+      "episode_id": "20260901_124610_4561ab",
+      "entity_id": "black_button_is_pressed",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q309",
+      "kind": "clip",
+      "episode_id": "20260901_124803_e8f684",
+      "entity_id": "seg_894e985665e076ef7f03",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q310",
+      "kind": "clip",
+      "episode_id": "20260901_124803_e8f684",
+      "entity_id": "seg_a5e33fd4830463671cd7",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q311",
+      "kind": "clip",
+      "episode_id": "20260901_124803_e8f684",
+      "entity_id": "seg_e6082ed968de578ea826",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q313",
+      "kind": "clip",
+      "episode_id": "20260901_125459_ddb6ac",
+      "entity_id": "seg_3dd5f2315b91060237af",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q314",
+      "kind": "clip",
+      "episode_id": "20260901_125459_ddb6ac",
+      "entity_id": "seg_d479d4e191639b48de33",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q315",
+      "kind": "handoff",
+      "episode_id": "20260901_125459_ddb6ac",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q316",
+      "kind": "handoff",
+      "episode_id": "20260901_125459_ddb6ac",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q318",
+      "kind": "clip",
+      "episode_id": "20260901_125756_246a1b",
+      "entity_id": "seg_1e5cef7b15aa6abb0746",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q319",
+      "kind": "clip",
+      "episode_id": "20260901_125756_246a1b",
+      "entity_id": "seg_407b46e8fa8cc3c40e46",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q320",
+      "kind": "clip",
+      "episode_id": "20260901_125756_246a1b",
+      "entity_id": "seg_7e7be7636bc283021603",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q321",
+      "kind": "clip",
+      "episode_id": "20260901_125756_246a1b",
+      "entity_id": "seg_af6541c289d45e715fff",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q322",
+      "kind": "clip",
+      "episode_id": "20260901_125756_246a1b",
+      "entity_id": "seg_e304a9b6e2f175120c25",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q323",
+      "kind": "handoff",
+      "episode_id": "20260901_125756_246a1b",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q324",
+      "kind": "handoff",
+      "episode_id": "20260901_125756_246a1b",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q325",
+      "kind": "handoff",
+      "episode_id": "20260901_125756_246a1b",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q327",
+      "kind": "clip",
+      "episode_id": "20260901_130557_bb8735",
+      "entity_id": "seg_0ef06960868e466e09d3",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q328",
+      "kind": "clip",
+      "episode_id": "20260901_130557_bb8735",
+      "entity_id": "seg_820360d542ee892fa433",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q329",
+      "kind": "clip",
+      "episode_id": "20260901_130557_bb8735",
+      "entity_id": "seg_bee5913bf9994181b5f1",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q331",
+      "kind": "clip",
+      "episode_id": "20260901_130948_3dd40b",
+      "entity_id": "seg_a00becfbe8699a06536e",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q332",
+      "kind": "event",
+      "episode_id": "20260901_130948_3dd40b",
+      "entity_id": "seg_acd9855d4ada8c09cf4c",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q333",
+      "kind": "clip",
+      "episode_id": "20260901_130948_3dd40b",
+      "entity_id": "seg_b19957e9e9393978eca2",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q334",
+      "kind": "handoff",
+      "episode_id": "20260901_130948_3dd40b",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q335",
+      "kind": "handoff",
+      "episode_id": "20260901_130948_3dd40b",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q337",
+      "kind": "clip",
+      "episode_id": "20260901_131338_35b2b8",
+      "entity_id": "seg_26fcd1244ef5ddbcf7e2",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q338",
+      "kind": "clip",
+      "episode_id": "20260901_131338_35b2b8",
+      "entity_id": "seg_34f2e7a782003bb5ae3d",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q339",
+      "kind": "clip",
+      "episode_id": "20260901_131338_35b2b8",
+      "entity_id": "seg_6851a3616442c3163684",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q340",
+      "kind": "clip",
+      "episode_id": "20260901_131338_35b2b8",
+      "entity_id": "seg_7816a7f4c64a3bb31ea8",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q341",
+      "kind": "clip",
+      "episode_id": "20260901_131338_35b2b8",
+      "entity_id": "seg_960a8984bc2413835f17",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q342",
+      "kind": "handoff",
+      "episode_id": "20260901_131338_35b2b8",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q343",
+      "kind": "handoff",
+      "episode_id": "20260901_131338_35b2b8",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q344",
+      "kind": "handoff",
+      "episode_id": "20260901_131338_35b2b8",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q346",
+      "kind": "clip",
+      "episode_id": "20260901_131811_aae1b8",
+      "entity_id": "seg_e2c7599bdaa08e165598",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q347",
+      "kind": "handoff",
+      "episode_id": "20260901_131811_aae1b8",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q349",
+      "kind": "clip",
+      "episode_id": "20260901_132547_0f461c",
+      "entity_id": "seg_9f461e13a88539c9708e",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q351",
+      "kind": "clip",
+      "episode_id": "20260901_132918_6e28b4",
+      "entity_id": "seg_068ee9dbdd8b8a889f72",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q352",
+      "kind": "clip",
+      "episode_id": "20260901_132918_6e28b4",
+      "entity_id": "seg_123f682b812ac7f9cebf",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q353",
+      "kind": "clip",
+      "episode_id": "20260901_132918_6e28b4",
+      "entity_id": "seg_37c91458f0025d994707",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q354",
+      "kind": "handoff",
+      "episode_id": "20260901_132918_6e28b4",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q356",
+      "kind": "clip",
+      "episode_id": "20260901_133118_e357ef",
+      "entity_id": "seg_5268fa8ab4e6d180f083",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q357",
+      "kind": "clip",
+      "episode_id": "20260901_133118_e357ef",
+      "entity_id": "seg_c4b7ec023ffad7f42cc8",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q359",
+      "kind": "clip",
+      "episode_id": "20260901_161227_84d15f",
+      "entity_id": "seg_5281c78a3a7baaddb0b7",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q360",
+      "kind": "clip",
+      "episode_id": "20260901_161227_84d15f",
+      "entity_id": "seg_de9a80c50685450c6af5",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q362",
+      "kind": "clip",
+      "episode_id": "20260901_161424_f02b63",
+      "entity_id": "seg_74c981e10a876c41e6d7",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q363",
+      "kind": "clip",
+      "episode_id": "20260901_161424_f02b63",
+      "entity_id": "seg_806a17cee278edf47a40",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q365",
+      "kind": "clip",
+      "episode_id": "20260901_161706_901f74",
+      "entity_id": "seg_69a087264db2255bdabf",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q366",
+      "kind": "clip",
+      "episode_id": "20260901_161706_901f74",
+      "entity_id": "seg_8599e1c4f40fb7d47b03",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q368",
+      "kind": "clip",
+      "episode_id": "20260901_162049_4a47b8",
+      "entity_id": "seg_03f87192d2a5d2ecf28c",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q369",
+      "kind": "clip",
+      "episode_id": "20260901_162049_4a47b8",
+      "entity_id": "seg_257d8c78bc36a82c5287",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q370",
+      "kind": "clip",
+      "episode_id": "20260901_162049_4a47b8",
+      "entity_id": "seg_4c7f44bc8be099fc3200",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q371",
+      "kind": "clip",
+      "episode_id": "20260901_162049_4a47b8",
+      "entity_id": "seg_5c17266c4ad647ef842b",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q372",
+      "kind": "clip",
+      "episode_id": "20260901_162049_4a47b8",
+      "entity_id": "seg_6b96449dcc711319a190",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q373",
+      "kind": "clip",
+      "episode_id": "20260901_162049_4a47b8",
+      "entity_id": "seg_7a8df2c307feec6856cd",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q374",
+      "kind": "clip",
+      "episode_id": "20260901_162049_4a47b8",
+      "entity_id": "seg_87856881aea51e5d5845",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q375",
+      "kind": "clip",
+      "episode_id": "20260901_162049_4a47b8",
+      "entity_id": "seg_98f81ca919fe8a6d8081",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q377",
+      "kind": "clip",
+      "episode_id": "20260901_162230_1af554",
+      "entity_id": "seg_10017b0dea93da2cd0ce",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q378",
+      "kind": "clip",
+      "episode_id": "20260901_162230_1af554",
+      "entity_id": "seg_305cffb5ef627fad52be",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q379",
+      "kind": "clip",
+      "episode_id": "20260901_162230_1af554",
+      "entity_id": "seg_38774a0777f344ad31c3",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q380",
+      "kind": "clip",
+      "episode_id": "20260901_162230_1af554",
+      "entity_id": "seg_4262d9131916a7f37b57",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q381",
+      "kind": "clip",
+      "episode_id": "20260901_162230_1af554",
+      "entity_id": "seg_4a74fa27ffc48909514b",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q382",
+      "kind": "clip",
+      "episode_id": "20260901_162230_1af554",
+      "entity_id": "seg_82d2535da7522ff4f0b0",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q383",
+      "kind": "clip",
+      "episode_id": "20260901_162230_1af554",
+      "entity_id": "seg_a38f188536fc1f5dcab9",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q384",
+      "kind": "clip",
+      "episode_id": "20260901_162230_1af554",
+      "entity_id": "seg_c1281142c3de4d00f1dd",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q386",
+      "kind": "clip",
+      "episode_id": "20260901_162401_90f12d",
+      "entity_id": "seg_11b630d3b379508c4970",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q387",
+      "kind": "clip",
+      "episode_id": "20260901_162401_90f12d",
+      "entity_id": "seg_48268f703b54fb09552c",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q388",
+      "kind": "clip",
+      "episode_id": "20260901_162401_90f12d",
+      "entity_id": "seg_4f3316e51d9e3e153aff",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q389",
+      "kind": "clip",
+      "episode_id": "20260901_162401_90f12d",
+      "entity_id": "seg_5b0d5d1e6c755615b354",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q390",
+      "kind": "clip",
+      "episode_id": "20260901_162401_90f12d",
+      "entity_id": "seg_b8ac2c9aa8edb6336e3c",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q391",
+      "kind": "clip",
+      "episode_id": "20260901_162401_90f12d",
+      "entity_id": "seg_c60b60dea9d1af740972",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q392",
+      "kind": "clip",
+      "episode_id": "20260901_162401_90f12d",
+      "entity_id": "seg_d55c11f070397c916e2d",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q393",
+      "kind": "clip",
+      "episode_id": "20260901_162401_90f12d",
+      "entity_id": "seg_f98cc3d1c738b2bf31b9",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q395",
+      "kind": "clip",
+      "episode_id": "20260901_162724_98ca58",
+      "entity_id": "seg_18a2f16cd32192c30adb",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q396",
+      "kind": "clip",
+      "episode_id": "20260901_162724_98ca58",
+      "entity_id": "seg_433b964f9ff52d3dd121",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q397",
+      "kind": "clip",
+      "episode_id": "20260901_162724_98ca58",
+      "entity_id": "seg_b7484923317a0f304ee3",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q398",
+      "kind": "clip",
+      "episode_id": "20260901_162724_98ca58",
+      "entity_id": "seg_dba2eeb9d3bcccdcb2e7",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q400",
+      "kind": "clip",
+      "episode_id": "20260901_162848_659bb6",
+      "entity_id": "seg_2ffea56db5165a254049",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q401",
+      "kind": "clip",
+      "episode_id": "20260901_162848_659bb6",
+      "entity_id": "seg_66c1252e094add55380c",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q402",
+      "kind": "clip",
+      "episode_id": "20260901_162848_659bb6",
+      "entity_id": "seg_b5c1651c1a8a16c038b2",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q403",
+      "kind": "clip",
+      "episode_id": "20260901_162848_659bb6",
+      "entity_id": "seg_df247f5693789e13a41b",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q418",
+      "kind": "clip",
+      "episode_id": "20260901_163548_43f2a3",
+      "entity_id": "seg_0ade6e450b55e6f681b6",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q419",
+      "kind": "clip",
+      "episode_id": "20260901_163548_43f2a3",
+      "entity_id": "seg_44df69b600e3d370bf4f",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q420",
+      "kind": "clip",
+      "episode_id": "20260901_163548_43f2a3",
+      "entity_id": "seg_f0783d6f424085839d0f",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q421",
+      "kind": "clip",
+      "episode_id": "20260901_163548_43f2a3",
+      "entity_id": "seg_f167b5b3a9c7a9ff9657",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q431",
+      "kind": "clip",
+      "episode_id": "20260901_163817_2468f3",
+      "entity_id": "seg_161e25061c35571318c2",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q432",
+      "kind": "clip",
+      "episode_id": "20260901_163817_2468f3",
+      "entity_id": "seg_5bd54e03107f9abf03a6",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q433",
+      "kind": "clip",
+      "episode_id": "20260901_163817_2468f3",
+      "entity_id": "seg_a5308ada8e7fd5b22d7d",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q434",
+      "kind": "clip",
+      "episode_id": "20260901_163817_2468f3",
+      "entity_id": "seg_fea3266c7b38db6e2906",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q444",
+      "kind": "clip",
+      "episode_id": "20260901_164050_1df297",
+      "entity_id": "seg_27aa866ef9f656a8460e",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q445",
+      "kind": "clip",
+      "episode_id": "20260901_164050_1df297",
+      "entity_id": "seg_42868bbb8e0519d356c1",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q446",
+      "kind": "clip",
+      "episode_id": "20260901_164050_1df297",
+      "entity_id": "seg_4c44e3a6ad4b4819a0f7",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q447",
+      "kind": "clip",
+      "episode_id": "20260901_164050_1df297",
+      "entity_id": "seg_89d02d28011da446538c",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q448",
+      "kind": "clip",
+      "episode_id": "20260901_164050_1df297",
+      "entity_id": "seg_be81a8cb2986a636e911",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q449",
+      "kind": "clip",
+      "episode_id": "20260901_164050_1df297",
+      "entity_id": "seg_e9fb11ba18c018e7fe50",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q450",
+      "kind": "clip",
+      "episode_id": "20260901_164050_1df297",
+      "entity_id": "seg_f11facc5f6413b4279ab",
+      "grid_id": "2-1",
+      "subtask_id": "white_button_lift_and_left_to_back"
+    },
+    {
+      "base_id": "q452",
+      "kind": "clip",
+      "episode_id": "20260901_164553_2fbf91",
+      "entity_id": "seg_04c390a0d25e07ea7417",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q453",
+      "kind": "clip",
+      "episode_id": "20260901_164553_2fbf91",
+      "entity_id": "seg_29d4535066fb3b434827",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q454",
+      "kind": "clip",
+      "episode_id": "20260901_164553_2fbf91",
+      "entity_id": "seg_3cde4f87dd526ff5831a",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q455",
+      "kind": "clip",
+      "episode_id": "20260901_164553_2fbf91",
+      "entity_id": "seg_b3acfaf6c1c4f1f0e439",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q456",
+      "kind": "handoff",
+      "episode_id": "20260901_164553_2fbf91",
+      "entity_id": "front_box_has_bread",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q457",
+      "kind": "handoff",
+      "episode_id": "20260901_164553_2fbf91",
+      "entity_id": "right_slot_is_empty",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q472",
+      "kind": "event",
+      "episode_id": "20260901_165212_1af728",
+      "entity_id": "seg_776f694276041df42a73",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q473",
+      "kind": "clip",
+      "episode_id": "20260901_165212_1af728",
+      "entity_id": "seg_d4f896120ebe5b0a2121",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q475",
+      "kind": "event",
+      "episode_id": "20260901_165540_ea5ae3",
+      "entity_id": "seg_8779fb73113e0f2a85e9",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q476",
+      "kind": "clip",
+      "episode_id": "20260901_165540_ea5ae3",
+      "entity_id": "seg_93380ccb7370ebefd6e0",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q478",
+      "kind": "event",
+      "episode_id": "20260901_165808_4ddc99",
+      "entity_id": "seg_6d03527b70ab587bdf47",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q479",
+      "kind": "clip",
+      "episode_id": "20260901_165808_4ddc99",
+      "entity_id": "seg_7027fbc52ff73126b05b",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q480",
+      "kind": "clip",
+      "episode_id": "20260901_165808_4ddc99",
+      "entity_id": "seg_99a66ac389cdd3e25cfe",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q481",
+      "kind": "clip",
+      "episode_id": "20260901_165808_4ddc99",
+      "entity_id": "seg_9e493bfcce7f9c556702",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q483",
+      "kind": "clip",
+      "episode_id": "20260901_170309_a00fdd",
+      "entity_id": "seg_5e1ee8d0930d748e4079",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q484",
+      "kind": "clip",
+      "episode_id": "20260901_170309_a00fdd",
+      "entity_id": "seg_83548005db1b30b8866b",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q485",
+      "kind": "clip",
+      "episode_id": "20260901_170309_a00fdd",
+      "entity_id": "seg_91055e4d2b2fce08b1e7",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q486",
+      "kind": "clip",
+      "episode_id": "20260901_170309_a00fdd",
+      "entity_id": "seg_bc3187b3fbe8db2af416",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q487",
+      "kind": "handoff",
+      "episode_id": "20260901_170309_a00fdd",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q488",
+      "kind": "handoff",
+      "episode_id": "20260901_170309_a00fdd",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q490",
+      "kind": "clip",
+      "episode_id": "20260901_170515_69c2c3",
+      "entity_id": "seg_002a2afa29c2d9b50b7e",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q491",
+      "kind": "clip",
+      "episode_id": "20260901_170515_69c2c3",
+      "entity_id": "seg_c45904eb8d6297f2dbf3",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q492",
+      "kind": "clip",
+      "episode_id": "20260901_170515_69c2c3",
+      "entity_id": "seg_f6e439039166f432e041",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q493",
+      "kind": "handoff",
+      "episode_id": "20260901_170515_69c2c3",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q494",
+      "kind": "handoff",
+      "episode_id": "20260901_170515_69c2c3",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q495",
+      "kind": "handoff",
+      "episode_id": "20260901_170515_69c2c3",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q497",
+      "kind": "clip",
+      "episode_id": "20260901_170632_67e1b8",
+      "entity_id": "seg_0418b584cade34929d6a",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q498",
+      "kind": "event",
+      "episode_id": "20260901_170632_67e1b8",
+      "entity_id": "seg_1cd3937173ce785dc532",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q500",
+      "kind": "clip",
+      "episode_id": "20260901_170838_fd9dc9",
+      "entity_id": "seg_10839ac1408f46d2a3b7",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q501",
+      "kind": "clip",
+      "episode_id": "20260901_170838_fd9dc9",
+      "entity_id": "seg_5c8ad8691b48c9fbe8d2",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q502",
+      "kind": "clip",
+      "episode_id": "20260901_170838_fd9dc9",
+      "entity_id": "seg_710078d006eb9e61ded2",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q503",
+      "kind": "clip",
+      "episode_id": "20260901_170838_fd9dc9",
+      "entity_id": "seg_ffb7ea157406b850ca15",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q504",
+      "kind": "handoff",
+      "episode_id": "20260901_170838_fd9dc9",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q505",
+      "kind": "handoff",
+      "episode_id": "20260901_170838_fd9dc9",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q507",
+      "kind": "clip",
+      "episode_id": "20260901_171009_b1d7a2",
+      "entity_id": "seg_03b9d73f72852ee7a56c",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q508",
+      "kind": "clip",
+      "episode_id": "20260901_171009_b1d7a2",
+      "entity_id": "seg_0a4bc53f0d01f59b4fb1",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q509",
+      "kind": "clip",
+      "episode_id": "20260901_171009_b1d7a2",
+      "entity_id": "seg_d77d71f6f5410b2e39bb",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q510",
+      "kind": "handoff",
+      "episode_id": "20260901_171009_b1d7a2",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q511",
+      "kind": "handoff",
+      "episode_id": "20260901_171009_b1d7a2",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q512",
+      "kind": "handoff",
+      "episode_id": "20260901_171009_b1d7a2",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q514",
+      "kind": "clip",
+      "episode_id": "20260901_171117_a102cb",
+      "entity_id": "seg_70ba6c3aacdb8a2bde57",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q515",
+      "kind": "clip",
+      "episode_id": "20260901_171117_a102cb",
+      "entity_id": "seg_ccb26910c16a6f381dfe",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q517",
+      "kind": "clip",
+      "episode_id": "20260901_171325_f7de0f",
+      "entity_id": "seg_0b891edf2e7fa8d72828",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q518",
+      "kind": "clip",
+      "episode_id": "20260901_171325_f7de0f",
+      "entity_id": "seg_26d548b7aa1a120805cb",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q519",
+      "kind": "clip",
+      "episode_id": "20260901_171325_f7de0f",
+      "entity_id": "seg_93c3a85671089ab02e82",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q520",
+      "kind": "clip",
+      "episode_id": "20260901_171325_f7de0f",
+      "entity_id": "seg_ae4e1007753921a77771",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q521",
+      "kind": "handoff",
+      "episode_id": "20260901_171325_f7de0f",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q522",
+      "kind": "handoff",
+      "episode_id": "20260901_171325_f7de0f",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q531",
+      "kind": "clip",
+      "episode_id": "20260901_171450_ab99cc",
+      "entity_id": "seg_1023b946dfc5dd2f6d1d",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q532",
+      "kind": "clip",
+      "episode_id": "20260901_171450_ab99cc",
+      "entity_id": "seg_814483f793650632eb52",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q533",
+      "kind": "clip",
+      "episode_id": "20260901_171450_ab99cc",
+      "entity_id": "seg_99b67c989d77f2ca2a81",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q535",
+      "kind": "clip",
+      "episode_id": "20260901_171925_68ba0d",
+      "entity_id": "seg_60fa971d469681d6a5a7",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q536",
+      "kind": "clip",
+      "episode_id": "20260901_171925_68ba0d",
+      "entity_id": "seg_9c11c9c9a68998c774a1",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q537",
+      "kind": "clip",
+      "episode_id": "20260901_171925_68ba0d",
+      "entity_id": "seg_b0ac622d8bab64b69f70",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q538",
+      "kind": "clip",
+      "episode_id": "20260901_171925_68ba0d",
+      "entity_id": "seg_ed7f52e34ff8e2b71a72",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q539",
+      "kind": "handoff",
+      "episode_id": "20260901_171925_68ba0d",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q540",
+      "kind": "handoff",
+      "episode_id": "20260901_171925_68ba0d",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q542",
+      "kind": "clip",
+      "episode_id": "20260901_172156_5ca148",
+      "entity_id": "seg_0f604effd95ce9d47e9a",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q543",
+      "kind": "clip",
+      "episode_id": "20260901_172156_5ca148",
+      "entity_id": "seg_200f457297612bc1bab9",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q544",
+      "kind": "clip",
+      "episode_id": "20260901_172156_5ca148",
+      "entity_id": "seg_c4d482f5356c6d455f77",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q545",
+      "kind": "handoff",
+      "episode_id": "20260901_172156_5ca148",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q546",
+      "kind": "handoff",
+      "episode_id": "20260901_172156_5ca148",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q547",
+      "kind": "handoff",
+      "episode_id": "20260901_172156_5ca148",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q549",
+      "kind": "clip",
+      "episode_id": "20260901_172546_50b71d",
+      "entity_id": "seg_3104cc520229fb873bcc",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q550",
+      "kind": "clip",
+      "episode_id": "20260901_172546_50b71d",
+      "entity_id": "seg_572c47fbeccf9b8e142d",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q551",
+      "kind": "clip",
+      "episode_id": "20260901_172546_50b71d",
+      "entity_id": "seg_721dfd0f7cd13d6267bf",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q552",
+      "kind": "clip",
+      "episode_id": "20260901_172546_50b71d",
+      "entity_id": "seg_81cad82be01a3b36f1ed",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q553",
+      "kind": "handoff",
+      "episode_id": "20260901_172546_50b71d",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q554",
+      "kind": "handoff",
+      "episode_id": "20260901_172546_50b71d",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q556",
+      "kind": "clip",
+      "episode_id": "20260901_172751_90e80b",
+      "entity_id": "seg_15009ade03abb7d85403",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q557",
+      "kind": "clip",
+      "episode_id": "20260901_172751_90e80b",
+      "entity_id": "seg_22aeb4079ee7a2536042",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q558",
+      "kind": "clip",
+      "episode_id": "20260901_172751_90e80b",
+      "entity_id": "seg_3c81af9fb6db13382229",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q559",
+      "kind": "handoff",
+      "episode_id": "20260901_172751_90e80b",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q560",
+      "kind": "handoff",
+      "episode_id": "20260901_172751_90e80b",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q561",
+      "kind": "handoff",
+      "episode_id": "20260901_172751_90e80b",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-2",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q563",
+      "kind": "clip",
+      "episode_id": "20260901_173625_215dd3",
+      "entity_id": "seg_13f2606809a554e9ef7c",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q564",
+      "kind": "clip",
+      "episode_id": "20260901_173625_215dd3",
+      "entity_id": "seg_6c5d0a7ba8c9c9cce468",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q565",
+      "kind": "clip",
+      "episode_id": "20260901_173625_215dd3",
+      "entity_id": "seg_dead35a1719a686879ca",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q566",
+      "kind": "handoff",
+      "episode_id": "20260901_173625_215dd3",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q568",
+      "kind": "clip",
+      "episode_id": "20260901_173713_4c8203",
+      "entity_id": "seg_2644e0dd4f46b8f31afe",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q569",
+      "kind": "clip",
+      "episode_id": "20260901_173713_4c8203",
+      "entity_id": "seg_a16383bd359e9491b085",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q570",
+      "kind": "event",
+      "episode_id": "20260901_173713_4c8203",
+      "entity_id": "seg_e86a4e2a2e9d488a9e2f",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q572",
+      "kind": "clip",
+      "episode_id": "20260901_173913_06eb96",
+      "entity_id": "seg_761439d2cbca50404137",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q573",
+      "kind": "clip",
+      "episode_id": "20260901_173913_06eb96",
+      "entity_id": "seg_894a106d3bbd7d0eccbb",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q574",
+      "kind": "clip",
+      "episode_id": "20260901_173913_06eb96",
+      "entity_id": "seg_c75c4c950f4dcfc66511",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q575",
+      "kind": "handoff",
+      "episode_id": "20260901_173913_06eb96",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q577",
+      "kind": "clip",
+      "episode_id": "20260901_174001_27a644",
+      "entity_id": "seg_dc51eb3d0942bab73b7e",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q578",
+      "kind": "clip",
+      "episode_id": "20260901_174001_27a644",
+      "entity_id": "seg_e8bbe36aa219484b325b",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q583",
+      "kind": "clip",
+      "episode_id": "20260901_174220_39736b",
+      "entity_id": "seg_5efc25f21e03c44d4766",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q584",
+      "kind": "clip",
+      "episode_id": "20260901_174220_39736b",
+      "entity_id": "seg_af6193769353fc7eb196",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q585",
+      "kind": "clip",
+      "episode_id": "20260901_174220_39736b",
+      "entity_id": "seg_baef9d88302a1aab7f7a",
+      "grid_id": "3-3",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q587",
+      "kind": "clip",
+      "episode_id": "20260901_185704_b3d4d9",
+      "entity_id": "seg_7431a4e0f93159d75303",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q588",
+      "kind": "clip",
+      "episode_id": "20260901_185704_b3d4d9",
+      "entity_id": "seg_c5b72bd30f189be8d19a",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q592",
+      "kind": "clip",
+      "episode_id": "20260901_185837_35795b",
+      "entity_id": "seg_28d61276016bbb89fb67",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q593",
+      "kind": "event",
+      "episode_id": "20260901_185837_35795b",
+      "entity_id": "seg_9643b3b473bf29ba79f5",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q594",
+      "kind": "clip",
+      "episode_id": "20260901_185837_35795b",
+      "entity_id": "seg_acd53c7b9f85a1d9e7ad",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q596",
+      "kind": "clip",
+      "episode_id": "20260901_190533_9ca6d2",
+      "entity_id": "seg_455175300957d1d23adc",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q597",
+      "kind": "clip",
+      "episode_id": "20260901_190533_9ca6d2",
+      "entity_id": "seg_c9348347d9cf33ed2d40",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q599",
+      "kind": "clip",
+      "episode_id": "20260901_191149_709c49",
+      "entity_id": "seg_47db4c9d1436b5cdd151",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q600",
+      "kind": "clip",
+      "episode_id": "20260901_191149_709c49",
+      "entity_id": "seg_57e86ff045bd8b08ea8e",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q601",
+      "kind": "clip",
+      "episode_id": "20260901_191149_709c49",
+      "entity_id": "seg_84e7692fefe2587ea169",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q602",
+      "kind": "clip",
+      "episode_id": "20260901_191149_709c49",
+      "entity_id": "seg_e1734dee9e25a7cf8b2d",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q603",
+      "kind": "clip",
+      "episode_id": "20260901_191149_709c49",
+      "entity_id": "seg_e489c14d159ccfd1d471",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q604",
+      "kind": "clip",
+      "episode_id": "20260901_191149_709c49",
+      "entity_id": "seg_edd7399ee517e62e7881",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q605",
+      "kind": "clip",
+      "episode_id": "20260901_191149_709c49",
+      "entity_id": "seg_fc04b102deee17a222f8",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q607",
+      "kind": "clip",
+      "episode_id": "20260901_191415_437128",
+      "entity_id": "seg_25b6d0eb1eff69388dc4",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q608",
+      "kind": "clip",
+      "episode_id": "20260901_191415_437128",
+      "entity_id": "seg_4a532e106b24d868bd51",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q609",
+      "kind": "clip",
+      "episode_id": "20260901_191415_437128",
+      "entity_id": "seg_686017f27b52cac5ba73",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q610",
+      "kind": "clip",
+      "episode_id": "20260901_191415_437128",
+      "entity_id": "seg_97bd4d57d60144166cb7",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q611",
+      "kind": "clip",
+      "episode_id": "20260901_191415_437128",
+      "entity_id": "seg_c8690b13065a79f99a65",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q612",
+      "kind": "clip",
+      "episode_id": "20260901_191415_437128",
+      "entity_id": "seg_cb8111e8e1468aecab3f",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q613",
+      "kind": "clip",
+      "episode_id": "20260901_191415_437128",
+      "entity_id": "seg_e44788d3eecc81f37719",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q614",
+      "kind": "clip",
+      "episode_id": "20260901_191415_437128",
+      "entity_id": "seg_fb6daeee61439282dadb",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q616",
+      "kind": "clip",
+      "episode_id": "20260901_191726_d7c822",
+      "entity_id": "seg_21cd04f4dd6224aebf12",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q617",
+      "kind": "clip",
+      "episode_id": "20260901_191726_d7c822",
+      "entity_id": "seg_4c47b437f6d9057e16ca",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q618",
+      "kind": "clip",
+      "episode_id": "20260901_191726_d7c822",
+      "entity_id": "seg_62ad613b287b9305ce65",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q619",
+      "kind": "clip",
+      "episode_id": "20260901_191726_d7c822",
+      "entity_id": "seg_757a3ba90e4fdadb191e",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q620",
+      "kind": "clip",
+      "episode_id": "20260901_191726_d7c822",
+      "entity_id": "seg_8e0ff8363000db225e46",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q621",
+      "kind": "clip",
+      "episode_id": "20260901_191726_d7c822",
+      "entity_id": "seg_ac5f9faa5dd6177e6bd1",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q622",
+      "kind": "clip",
+      "episode_id": "20260901_191726_d7c822",
+      "entity_id": "seg_be68629b8f6ea3320286",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q623",
+      "kind": "clip",
+      "episode_id": "20260901_191726_d7c822",
+      "entity_id": "seg_d523a53cefd96e5c97e3",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q625",
+      "kind": "clip",
+      "episode_id": "20260901_192124_c8622a",
+      "entity_id": "seg_510b1c7be74153152200",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q626",
+      "kind": "clip",
+      "episode_id": "20260901_192124_c8622a",
+      "entity_id": "seg_60631d17d04525e1c29c",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q627",
+      "kind": "clip",
+      "episode_id": "20260901_192124_c8622a",
+      "entity_id": "seg_782fe66bf7692ae0342f",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q628",
+      "kind": "clip",
+      "episode_id": "20260901_192124_c8622a",
+      "entity_id": "seg_d1aac8861d04e8a92911",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q630",
+      "kind": "clip",
+      "episode_id": "20260901_192253_b0772e",
+      "entity_id": "seg_0d68776cfb4898362672",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q631",
+      "kind": "clip",
+      "episode_id": "20260901_192253_b0772e",
+      "entity_id": "seg_109fedff14d6e96bae13",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q632",
+      "kind": "event",
+      "episode_id": "20260901_192253_b0772e",
+      "entity_id": "seg_110fca3f10ac7da946eb",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q633",
+      "kind": "clip",
+      "episode_id": "20260901_192253_b0772e",
+      "entity_id": "seg_3123f22381bd1bf132ff",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q634",
+      "kind": "clip",
+      "episode_id": "20260901_192253_b0772e",
+      "entity_id": "seg_75328974a46f428ae4ab",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q636",
+      "kind": "clip",
+      "episode_id": "20260901_192448_aff9d4",
+      "entity_id": "seg_5350df1a01bf2d3b49b8",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q637",
+      "kind": "clip",
+      "episode_id": "20260901_192448_aff9d4",
+      "entity_id": "seg_56839072a97672bfac60",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q638",
+      "kind": "clip",
+      "episode_id": "20260901_192448_aff9d4",
+      "entity_id": "seg_9de84bcb5363ace5ffe8",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q639",
+      "kind": "clip",
+      "episode_id": "20260901_192448_aff9d4",
+      "entity_id": "seg_d147f2497798eec31ef1",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q641",
+      "kind": "clip",
+      "episode_id": "20260901_193511_72d121",
+      "entity_id": "seg_9bcb14f37583fd84da31",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q642",
+      "kind": "clip",
+      "episode_id": "20260901_193511_72d121",
+      "entity_id": "seg_9dbe42323c0d78c7871a",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q643",
+      "kind": "clip",
+      "episode_id": "20260901_193511_72d121",
+      "entity_id": "seg_ba7a51f416b404dfb8ce",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q644",
+      "kind": "handoff",
+      "episode_id": "20260901_193511_72d121",
+      "entity_id": "left_slot_has_bread",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q645",
+      "kind": "handoff",
+      "episode_id": "20260901_193511_72d121",
+      "entity_id": "lever_is_down",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q646",
+      "kind": "handoff",
+      "episode_id": "20260901_193511_72d121",
+      "entity_id": "black_button_is_pressed",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q655",
+      "kind": "clip",
+      "episode_id": "20260901_194044_ca9243",
+      "entity_id": "seg_81005a66cab4dd3d5ef9",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q656",
+      "kind": "clip",
+      "episode_id": "20260901_194044_ca9243",
+      "entity_id": "seg_d30686d4b92366bda437",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q657",
+      "kind": "clip",
+      "episode_id": "20260901_194044_ca9243",
+      "entity_id": "seg_f098d4658734e9bf20e6",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q658",
+      "kind": "handoff",
+      "episode_id": "20260901_194044_ca9243",
+      "entity_id": "left_slot_has_bread",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q659",
+      "kind": "handoff",
+      "episode_id": "20260901_194044_ca9243",
+      "entity_id": "lever_is_down",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q660",
+      "kind": "handoff",
+      "episode_id": "20260901_194044_ca9243",
+      "entity_id": "black_button_is_pressed",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q662",
+      "kind": "clip",
+      "episode_id": "20260901_194614_d0a1df",
+      "entity_id": "seg_9d478925fd7bb8b632f0",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q663",
+      "kind": "clip",
+      "episode_id": "20260901_194614_d0a1df",
+      "entity_id": "seg_b7702971d6d0e7c8515e",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q664",
+      "kind": "event",
+      "episode_id": "20260901_194614_d0a1df",
+      "entity_id": "seg_f2315dabedc81a559bd2",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q665",
+      "kind": "handoff",
+      "episode_id": "20260901_194614_d0a1df",
+      "entity_id": "front_box_has_bread",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q666",
+      "kind": "handoff",
+      "episode_id": "20260901_194614_d0a1df",
+      "entity_id": "right_slot_is_empty",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q668",
+      "kind": "clip",
+      "episode_id": "20260901_194807_9d0372",
+      "entity_id": "seg_5279655283a041625251",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q669",
+      "kind": "event",
+      "episode_id": "20260901_194807_9d0372",
+      "entity_id": "seg_53bd022bc74f2dfc4874",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q670",
+      "kind": "clip",
+      "episode_id": "20260901_194807_9d0372",
+      "entity_id": "seg_6175d54da15197cf680c",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q671",
+      "kind": "handoff",
+      "episode_id": "20260901_194807_9d0372",
+      "entity_id": "front_box_has_bread",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q672",
+      "kind": "handoff",
+      "episode_id": "20260901_194807_9d0372",
+      "entity_id": "right_slot_is_empty",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q674",
+      "kind": "clip",
+      "episode_id": "20260901_195627_5bc57c",
+      "entity_id": "seg_4af6767f428398d15942",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q675",
+      "kind": "clip",
+      "episode_id": "20260901_195627_5bc57c",
+      "entity_id": "seg_791e5f257304f9ee218e",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q676",
+      "kind": "event",
+      "episode_id": "20260901_195627_5bc57c",
+      "entity_id": "seg_8312c59e80b39c816611",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q677",
+      "kind": "event",
+      "episode_id": "20260901_195627_5bc57c",
+      "entity_id": "seg_a0eefa714c94b7501e42",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q678",
+      "kind": "handoff",
+      "episode_id": "20260901_195627_5bc57c",
+      "entity_id": "front_box_has_bread",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q679",
+      "kind": "handoff",
+      "episode_id": "20260901_195627_5bc57c",
+      "entity_id": "right_slot_is_empty",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q681",
+      "kind": "event",
+      "episode_id": "20260901_200037_cb05ba",
+      "entity_id": "seg_2fc17dce6658c78fc8e1",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q682",
+      "kind": "clip",
+      "episode_id": "20260901_200037_cb05ba",
+      "entity_id": "seg_b4f5d4e6755e725bd8d4",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q684",
+      "kind": "event",
+      "episode_id": "20260901_200330_c541d9",
+      "entity_id": "seg_4c4f3692cc18e423bb59",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q685",
+      "kind": "clip",
+      "episode_id": "20260901_200330_c541d9",
+      "entity_id": "seg_b9692221d566aaef58d5",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q686",
+      "kind": "clip",
+      "episode_id": "20260901_200330_c541d9",
+      "entity_id": "seg_bdd4691ed80447a7739c",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q687",
+      "kind": "clip",
+      "episode_id": "20260901_200330_c541d9",
+      "entity_id": "seg_cc77578fa51ed6c9b843",
+      "grid_id": "2-3",
+      "subtask_id": "back_to_left_and_start"
+    },
+    {
+      "base_id": "q708",
+      "kind": "clip",
+      "episode_id": "20260901_201410_1ce003",
+      "entity_id": "seg_0f9fd634ba9583cf1d3a",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q709",
+      "kind": "clip",
+      "episode_id": "20260901_201410_1ce003",
+      "entity_id": "seg_74247e770a93097dd973",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q710",
+      "kind": "event",
+      "episode_id": "20260901_201410_1ce003",
+      "entity_id": "seg_cab00b15279bc950e160",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q711",
+      "kind": "handoff",
+      "episode_id": "20260901_201410_1ce003",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q712",
+      "kind": "handoff",
+      "episode_id": "20260901_201410_1ce003",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q723",
+      "kind": "event",
+      "episode_id": "20260901_201701_f92253",
+      "entity_id": "seg_17c8f619b5bec5d5bc22",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q724",
+      "kind": "clip",
+      "episode_id": "20260901_201701_f92253",
+      "entity_id": "seg_695537635ded2c296ef2",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q725",
+      "kind": "clip",
+      "episode_id": "20260901_201701_f92253",
+      "entity_id": "seg_934472d2747f18c6b015",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q726",
+      "kind": "handoff",
+      "episode_id": "20260901_201701_f92253",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q727",
+      "kind": "handoff",
+      "episode_id": "20260901_201701_f92253",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q729",
+      "kind": "clip",
+      "episode_id": "20260901_201807_534c20",
+      "entity_id": "seg_12a7722289294195b5f3",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q730",
+      "kind": "clip",
+      "episode_id": "20260901_201807_534c20",
+      "entity_id": "seg_3fd769494baea0f28836",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q731",
+      "kind": "clip",
+      "episode_id": "20260901_201807_534c20",
+      "entity_id": "seg_466c17166983305f51f4",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q732",
+      "kind": "clip",
+      "episode_id": "20260901_201807_534c20",
+      "entity_id": "seg_7103f1569b6eb41501d8",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q733",
+      "kind": "clip",
+      "episode_id": "20260901_201807_534c20",
+      "entity_id": "seg_c63afb27e15a03c3ca59",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q734",
+      "kind": "handoff",
+      "episode_id": "20260901_201807_534c20",
+      "entity_id": "drawer_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q735",
+      "kind": "handoff",
+      "episode_id": "20260901_201807_534c20",
+      "entity_id": "door_is_closed",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q736",
+      "kind": "handoff",
+      "episode_id": "20260901_201807_534c20",
+      "entity_id": "knob_is_right",
+      "grid_id": "3-1",
+      "subtask_id": "load_close_and_turn_right"
+    },
+    {
+      "base_id": "q744",
+      "kind": "event",
+      "episode_id": "20260901_202416_ca4e6c",
+      "entity_id": "seg_7c227ea67cdb5e0e368c",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q745",
+      "kind": "clip",
+      "episode_id": "20260901_202416_ca4e6c",
+      "entity_id": "seg_f613415c2eb183bf70e5",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q746",
+      "kind": "handoff",
+      "episode_id": "20260901_202416_ca4e6c",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q747",
+      "kind": "handoff",
+      "episode_id": "20260901_202416_ca4e6c",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q754",
+      "kind": "event",
+      "episode_id": "20260901_202521_863714",
+      "entity_id": "seg_0fa1487a5570bda77545",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q755",
+      "kind": "clip",
+      "episode_id": "20260901_202521_863714",
+      "entity_id": "seg_170dd766136b6678dd09",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q756",
+      "kind": "handoff",
+      "episode_id": "20260901_202521_863714",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q757",
+      "kind": "handoff",
+      "episode_id": "20260901_202521_863714",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q759",
+      "kind": "clip",
+      "episode_id": "20260901_202548_4fb01d",
+      "entity_id": "seg_53bef69e4d55ba9db5e2",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q760",
+      "kind": "event",
+      "episode_id": "20260901_202548_4fb01d",
+      "entity_id": "seg_a343afd3d110053b4c8a",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q761",
+      "kind": "handoff",
+      "episode_id": "20260901_202548_4fb01d",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q762",
+      "kind": "handoff",
+      "episode_id": "20260901_202548_4fb01d",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q764",
+      "kind": "clip",
+      "episode_id": "20260901_202605_1b86d3",
+      "entity_id": "seg_baadf7be4035b78ab7e4",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q765",
+      "kind": "event",
+      "episode_id": "20260901_202605_1b86d3",
+      "entity_id": "seg_edc939b31ef37d4e5a52",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q766",
+      "kind": "handoff",
+      "episode_id": "20260901_202605_1b86d3",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q767",
+      "kind": "handoff",
+      "episode_id": "20260901_202605_1b86d3",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q769",
+      "kind": "clip",
+      "episode_id": "20260901_202925_cb5528",
+      "entity_id": "seg_1d44f69355d269101e3d",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q770",
+      "kind": "event",
+      "episode_id": "20260901_202925_cb5528",
+      "entity_id": "seg_4bb781ebc1a705de8a7b",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q771",
+      "kind": "handoff",
+      "episode_id": "20260901_202925_cb5528",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q773",
+      "kind": "clip",
+      "episode_id": "20260901_203044_504a11",
+      "entity_id": "seg_316df842f4d1de9a5e02",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q774",
+      "kind": "event",
+      "episode_id": "20260901_203044_504a11",
+      "entity_id": "seg_b06467bd96631a69a760",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q775",
+      "kind": "handoff",
+      "episode_id": "20260901_203044_504a11",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q784",
+      "kind": "event",
+      "episode_id": "20260902_191347_665f1e",
+      "entity_id": "seg_bc50d62913ccd254b5a7",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q789",
+      "kind": "event",
+      "episode_id": "20260902_191951_ba9b1a",
+      "entity_id": "seg_99371bae44849345cb72",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q790",
+      "kind": "clip",
+      "episode_id": "20260902_191951_ba9b1a",
+      "entity_id": "seg_ca66cad50f5b3645231e",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q791",
+      "kind": "clip",
+      "episode_id": "20260902_191951_ba9b1a",
+      "entity_id": "seg_d2e8922f7313d418829c",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q793",
+      "kind": "clip",
+      "episode_id": "20260902_192310_9f935a",
+      "entity_id": "seg_07fa01fc8d5e0b90a67e",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q794",
+      "kind": "clip",
+      "episode_id": "20260902_192310_9f935a",
+      "entity_id": "seg_302512695c5794c15fc0",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q795",
+      "kind": "clip",
+      "episode_id": "20260902_192310_9f935a",
+      "entity_id": "seg_371c7ca38e0342e7e4e9",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q796",
+      "kind": "clip",
+      "episode_id": "20260902_192310_9f935a",
+      "entity_id": "seg_85612f12420f6a22212c",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q797",
+      "kind": "clip",
+      "episode_id": "20260902_192310_9f935a",
+      "entity_id": "seg_a9c4c0b9934ae702f113",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q798",
+      "kind": "clip",
+      "episode_id": "20260902_192310_9f935a",
+      "entity_id": "seg_c210364c14d27facff2e",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q800",
+      "kind": "event",
+      "episode_id": "20260902_192453_3ed679",
+      "entity_id": "seg_78ae7350392c131092a8",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q807",
+      "kind": "clip",
+      "episode_id": "20260902_193055_fa977f",
+      "entity_id": "seg_25a57281b158ac3140f2",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q808",
+      "kind": "clip",
+      "episode_id": "20260902_193055_fa977f",
+      "entity_id": "seg_4ce753a4965092013265",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q809",
+      "kind": "event",
+      "episode_id": "20260902_193055_fa977f",
+      "entity_id": "seg_c00d26cd58c0f914d6db",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q843",
+      "kind": "event",
+      "episode_id": "20260902_194412_aaa03c",
+      "entity_id": "seg_0a7608d5d1eb2a0bcb3e",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q844",
+      "kind": "clip",
+      "episode_id": "20260902_194412_aaa03c",
+      "entity_id": "seg_2c544d0e76ffcf7450d5",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q845",
+      "kind": "clip",
+      "episode_id": "20260902_194412_aaa03c",
+      "entity_id": "seg_941052a3d51b0777494c",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q846",
+      "kind": "handoff",
+      "episode_id": "20260902_194412_aaa03c",
+      "entity_id": "front_box_has_bread",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q847",
+      "kind": "handoff",
+      "episode_id": "20260902_194412_aaa03c",
+      "entity_id": "right_slot_is_empty",
+      "grid_id": "2-2",
+      "subtask_id": "slots_to_boxes"
+    },
+    {
+      "base_id": "q872",
+      "kind": "clip",
+      "episode_id": "20260902_195942_385977",
+      "entity_id": "seg_30d475a0014981d589a4",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q873",
+      "kind": "clip",
+      "episode_id": "20260902_195942_385977",
+      "entity_id": "seg_ab20634cab6bddbc5683",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q874",
+      "kind": "event",
+      "episode_id": "20260902_195942_385977",
+      "entity_id": "seg_ae4dff6a8261db251fac",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q875",
+      "kind": "handoff",
+      "episode_id": "20260902_195942_385977",
+      "entity_id": "door_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q876",
+      "kind": "handoff",
+      "episode_id": "20260902_195942_385977",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-1",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q887",
+      "kind": "clip",
+      "episode_id": "20260902_200512_aaad04",
+      "entity_id": "seg_0c62c7f8d66546cd297e",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q888",
+      "kind": "clip",
+      "episode_id": "20260902_200512_aaad04",
+      "entity_id": "seg_b938ff02aefa04eee5b9",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q889",
+      "kind": "clip",
+      "episode_id": "20260902_200512_aaad04",
+      "entity_id": "seg_f55a0d1cda62e25b9877",
+      "grid_id": "3-1",
+      "subtask_id": "turn_left_open_and_drawer"
+    },
+    {
+      "base_id": "q896",
+      "kind": "event",
+      "episode_id": "20260902_201322_03a32b",
+      "entity_id": "seg_8fc46d87b5e9f8287351",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q897",
+      "kind": "clip",
+      "episode_id": "20260902_201322_03a32b",
+      "entity_id": "seg_c12e46389ad0a4fa0c9c",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q898",
+      "kind": "handoff",
+      "episode_id": "20260902_201322_03a32b",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q899",
+      "kind": "handoff",
+      "episode_id": "20260902_201322_03a32b",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q901",
+      "kind": "event",
+      "episode_id": "20260902_201336_06b6b2",
+      "entity_id": "seg_030907ad50f27654e83e",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q902",
+      "kind": "clip",
+      "episode_id": "20260902_201336_06b6b2",
+      "entity_id": "seg_4adbdb9dc963e7544218",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q903",
+      "kind": "handoff",
+      "episode_id": "20260902_201336_06b6b2",
+      "entity_id": "door_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q904",
+      "kind": "handoff",
+      "episode_id": "20260902_201336_06b6b2",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-2",
+      "subtask_id": "open_door_and_drawer"
+    },
+    {
+      "base_id": "q916",
+      "kind": "clip",
+      "episode_id": "20260902_201856_fa1bfc",
+      "entity_id": "seg_2b48d437d8dc4c6fa992",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q917",
+      "kind": "event",
+      "episode_id": "20260902_201856_fa1bfc",
+      "entity_id": "seg_a888f7246a8c9b639e77",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q918",
+      "kind": "handoff",
+      "episode_id": "20260902_201856_fa1bfc",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q924",
+      "kind": "event",
+      "episode_id": "20260902_202128_ebdc14",
+      "entity_id": "seg_8b68c318b4cb6f7b3398",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q925",
+      "kind": "handoff",
+      "episode_id": "20260902_202128_ebdc14",
+      "entity_id": "drawer_is_open",
+      "grid_id": "3-3",
+      "subtask_id": "drawer_only"
+    },
+    {
+      "base_id": "q927",
+      "kind": "clip",
+      "episode_id": "20260902_202737_585903",
+      "entity_id": "seg_6bd9ee49ab813deb510e",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q928",
+      "kind": "clip",
+      "episode_id": "20260902_202737_585903",
+      "entity_id": "seg_7aad0ecb3530c0b21cf2",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q933",
+      "kind": "clip",
+      "episode_id": "20260902_203007_353d40",
+      "entity_id": "seg_0533e953fe43c22141c1",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q934",
+      "kind": "clip",
+      "episode_id": "20260902_203007_353d40",
+      "entity_id": "seg_69db0c213275803d1254",
+      "grid_id": "1-1",
+      "subtask_id": "tic_tac_toe"
+    },
+    {
+      "base_id": "q952",
+      "kind": "clip",
+      "episode_id": "20260902_203614_2e61ae",
+      "entity_id": "seg_0514d723a0777104f481",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q953",
+      "kind": "clip",
+      "episode_id": "20260902_203614_2e61ae",
+      "entity_id": "seg_25cad41f5bfa44df53f9",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q954",
+      "kind": "clip",
+      "episode_id": "20260902_203614_2e61ae",
+      "entity_id": "seg_47f420a393c744f143a3",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q955",
+      "kind": "clip",
+      "episode_id": "20260902_203614_2e61ae",
+      "entity_id": "seg_88c6d240116e929e298d",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q956",
+      "kind": "clip",
+      "episode_id": "20260902_203614_2e61ae",
+      "entity_id": "seg_9dde85344f8257bc01d8",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q957",
+      "kind": "clip",
+      "episode_id": "20260902_203614_2e61ae",
+      "entity_id": "seg_be520cb3fe63588a7401",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q958",
+      "kind": "clip",
+      "episode_id": "20260902_203614_2e61ae",
+      "entity_id": "seg_e4bd57a2bd7e03060d15",
+      "grid_id": "1-2",
+      "subtask_id": "desk01"
+    },
+    {
+      "base_id": "q960",
+      "kind": "event",
+      "episode_id": "20260902_204121_2a6863",
+      "entity_id": "seg_31f27dcdfa4de3bbbfbf",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q961",
+      "kind": "clip",
+      "episode_id": "20260902_204121_2a6863",
+      "entity_id": "seg_356fb11fea3588e6a412",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q962",
+      "kind": "clip",
+      "episode_id": "20260902_204121_2a6863",
+      "entity_id": "seg_4ff0d0f08f4df6b30db7",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q963",
+      "kind": "clip",
+      "episode_id": "20260902_204121_2a6863",
+      "entity_id": "seg_59186271608c65ce282e",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q964",
+      "kind": "clip",
+      "episode_id": "20260902_204121_2a6863",
+      "entity_id": "seg_95ed6d4630ddb3d1b6cc",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q966",
+      "kind": "clip",
+      "episode_id": "20260902_204310_43f597",
+      "entity_id": "seg_29c3323310be6fc0350a",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q967",
+      "kind": "clip",
+      "episode_id": "20260902_204310_43f597",
+      "entity_id": "seg_5436b1b9cf22c5b87893",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q968",
+      "kind": "clip",
+      "episode_id": "20260902_204310_43f597",
+      "entity_id": "seg_a74e95710afe6a7ffc7f",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q969",
+      "kind": "clip",
+      "episode_id": "20260902_204310_43f597",
+      "entity_id": "seg_f4dfae851083dfe22c2a",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q971",
+      "kind": "clip",
+      "episode_id": "20260902_204501_13eac0",
+      "entity_id": "seg_0e7d5186eb438d843fed",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q972",
+      "kind": "clip",
+      "episode_id": "20260902_204501_13eac0",
+      "entity_id": "seg_27635309552ea64507ad",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q973",
+      "kind": "clip",
+      "episode_id": "20260902_204501_13eac0",
+      "entity_id": "seg_315e20af28bd7973ac2a",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q974",
+      "kind": "clip",
+      "episode_id": "20260902_204501_13eac0",
+      "entity_id": "seg_7bf2854077f0a4544547",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q976",
+      "kind": "clip",
+      "episode_id": "20260902_204659_c773c3",
+      "entity_id": "seg_003e607bc1e2e20eb359",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q977",
+      "kind": "clip",
+      "episode_id": "20260902_204659_c773c3",
+      "entity_id": "seg_2071c5882898d38d9cb9",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q978",
+      "kind": "clip",
+      "episode_id": "20260902_204659_c773c3",
+      "entity_id": "seg_cee84a5dc3aa94800ce2",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q979",
+      "kind": "clip",
+      "episode_id": "20260902_204659_c773c3",
+      "entity_id": "seg_e6ae91c3800892127676",
+      "grid_id": "1-3",
+      "subtask_id": "desk01_selective"
+    },
+    {
+      "base_id": "q981",
+      "kind": "clip",
+      "episode_id": "20260902_205229_e45849",
+      "entity_id": "seg_c6c1e5210c596b806f50",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q982",
+      "kind": "clip",
+      "episode_id": "20260902_205229_e45849",
+      "entity_id": "seg_dd869d14eac86dcc56d9",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q983",
+      "kind": "clip",
+      "episode_id": "20260902_205229_e45849",
+      "entity_id": "seg_f63bf290b4db53cacd85",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q984",
+      "kind": "clip",
+      "episode_id": "20260902_205229_e45849",
+      "entity_id": "seg_fc8b5e33ee2699ad86bb",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q985",
+      "kind": "handoff",
+      "episode_id": "20260902_205229_e45849",
+      "entity_id": "left_slot_has_bread",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q986",
+      "kind": "handoff",
+      "episode_id": "20260902_205229_e45849",
+      "entity_id": "lever_is_down",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q987",
+      "kind": "handoff",
+      "episode_id": "20260902_205229_e45849",
+      "entity_id": "black_button_is_pressed",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q993",
+      "kind": "clip",
+      "episode_id": "20260902_205510_97d370",
+      "entity_id": "seg_6f674607e031983ede24",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q994",
+      "kind": "clip",
+      "episode_id": "20260902_205510_97d370",
+      "entity_id": "seg_7e5f484b86e3f9761ac1",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q995",
+      "kind": "clip",
+      "episode_id": "20260902_205510_97d370",
+      "entity_id": "seg_852eb14a3644f15caade",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q996",
+      "kind": "clip",
+      "episode_id": "20260902_205510_97d370",
+      "entity_id": "seg_fe9bb47185096b429903",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q997",
+      "kind": "handoff",
+      "episode_id": "20260902_205510_97d370",
+      "entity_id": "left_slot_has_bread",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q998",
+      "kind": "handoff",
+      "episode_id": "20260902_205510_97d370",
+      "entity_id": "lever_is_down",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    },
+    {
+      "base_id": "q999",
+      "kind": "handoff",
+      "episode_id": "20260902_205510_97d370",
+      "entity_id": "black_button_is_pressed",
+      "grid_id": "2-1",
+      "subtask_id": "front_to_right_and_start"
+    }
+  ]
+}

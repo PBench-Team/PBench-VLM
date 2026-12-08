@@ -1,0 +1,79 @@
+{
+  "schema_version": "pbench-output-contract-v1",
+  "conditional_optional": {
+    "compliance_issues": "May be omitted on action records whose evidence_role is positive, negative, or null; required for penalty actions and non-action full-video events."
+  },
+  "action_results": [
+    "completed",
+    "attempted_not_completed",
+    "unobservable"
+  ],
+  "evidence_roles": [
+    "positive",
+    "negative",
+    "penalty"
+  ],
+  "compliance_issues": [
+    "early_execution",
+    "wrong_object",
+    "wrong_source",
+    "wrong_target",
+    "wrong_order",
+    "forbidden_action",
+    "other"
+  ],
+  "handoff_status": [
+    "satisfied",
+    "unsatisfied",
+    "unknown"
+  ],
+  "event_types": [
+    "action",
+    "danger",
+    "stagnation"
+  ],
+  "coverage_notes": "List of objects with start_s, end_s and reason; cannot remove events from the denominator.",
+  "limits_policy": "One JSON object; no duplicate keys or nonfinite values. No semantic repair. Field-local errors are isolated; ambiguous event identity/type invalidates events.",
+  "kinds": {
+    "clip": {
+      "required": [
+        "rubric_id",
+        "rule_id",
+        "action_result",
+        "evidence_role",
+        "compliance_issues",
+        "compliance_assessment",
+        "actual_object",
+        "actual_source",
+        "actual_target",
+        "evidence_views",
+        "evidence_description",
+        "start_s",
+        "end_s"
+      ]
+    },
+    "handoff": {
+      "required": [
+        "prerequisite_id",
+        "status",
+        "evidence_views",
+        "evidence_description"
+      ]
+    },
+    "full": {
+      "required": [
+        "events",
+        "rubric_summary",
+        "coverage_notes"
+      ]
+    },
+    "event": {
+      "required": [
+        "danger",
+        "stagnation",
+        "events",
+        "coverage_notes"
+      ]
+    }
+  }
+}

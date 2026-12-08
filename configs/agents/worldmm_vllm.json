@@ -1,0 +1,36 @@
+{
+  "system_id": "worldmm-vllm-v1",
+  "track": "agent",
+  "adapter": "command",
+  "model": "${VLM_MODEL_NAME:-qwen3.8-27b}",
+  "timeout_s": 5400,
+  "workers": 1,
+  "command": [
+    "${WORLDMM_PYTHON:-python3}",
+    "-m",
+    "worldmm.benchmarks.pbench_worker"
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "${CUDA_VISIBLE_DEVICES:-0}",
+    "WORLDMM_MODELS_DIR": "${WORLDMM_MODELS_DIR:-}",
+    "WORLDMM_API_ENABLE_THINKING": "${WORLDMM_API_ENABLE_THINKING:-0}",
+    "PYTHONPATH": "${WORLDMM_ROOT}/src:${WORLDMM_ROOT}/src/HippoRAG/src"
+  },
+  "worker_config": {
+    "provider": "openai-compatible",
+    "model": "${VLM_MODEL_NAME:-qwen3.8-27b}",
+    "base_url": "${VLM_BASE_URL:-http://127.0.0.1:8008/v1}",
+    "memory_profile": "episodic_semantic_visual",
+    "max_calls": 512,
+    "max_total_output_tokens": 262144,
+    "call_max_tokens": 2048,
+    "final_max_tokens": 4096,
+    "max_images_per_call": 64,
+    "max_total_images": 8192,
+    "max_rounds": 5,
+    "frames_per_window": 8,
+    "image_size": 768,
+    "api_timeout_s": 300,
+    "caption_window_s": 10
+  }
+}

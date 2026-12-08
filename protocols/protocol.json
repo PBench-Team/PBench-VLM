@@ -1,0 +1,39 @@
+{
+  "schema_version": "pbench-vlm-protocol-v1",
+  "name": "pbench-vlm-recall-v1",
+  "scoring_policy": {
+    "events": "annotated_recall",
+    "issues": "penalty_known_reasons"
+  },
+  "default_view_combo": "abc",
+  "view_combinations": [
+    "abc",
+    "bc",
+    "ab",
+    "ac",
+    "b",
+    "c"
+  ],
+  "main_iou_threshold": 0.5,
+  "iou_thresholds": [
+    0.3,
+    0.5,
+    0.7
+  ],
+  "matching": "maximum_cardinality_then_total_iou_then_stable_ids",
+  "interval_semantics": {
+    "action": "attempt_span",
+    "danger": "state_span",
+    "stagnation": "state_span"
+  },
+  "limits": {
+    "max_response_bytes": 1048576,
+    "max_events": 1000,
+    "time_epsilon_s": 1e-06
+  },
+  "clip_joint_fields": [
+    "rubric_id",
+    "action_result",
+    "evidence_role"
+  ]
+}

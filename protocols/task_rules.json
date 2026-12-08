@@ -1,0 +1,294 @@
+{
+  "schema_version": "pbench-vlm-task-rules-v1",
+  "rule_version": "pbench-vlm-annotation-20260903-v11",
+  "full_video_action_rule_versions": [
+    "pbench-vlm-annotation-20260903-v11"
+  ],
+  "observation_only_rubrics": [
+    "blue_cube_untouched"
+  ],
+  "tasks": {
+    "1-1": {
+      "subtasks": [
+        {
+          "id": "tic_tac_toe",
+          "rubric_ids": [
+            "pick_target_cube",
+            "place_target_cell"
+          ],
+          "rule_ids": []
+        }
+      ]
+    },
+    "1-2": {
+      "subtasks": [
+        {
+          "id": "desk01",
+          "rubric_ids": [
+            "pick_red_rect",
+            "place_red_rect",
+            "pick_red_l",
+            "place_red_l",
+            "pick_blue_rect",
+            "place_blue_rect",
+            "pick_green_rect",
+            "place_green_rect"
+          ],
+          "rule_ids": []
+        }
+      ]
+    },
+    "1-3": {
+      "subtasks": [
+        {
+          "id": "desk01_selective",
+          "rubric_ids": [
+            "pick_red_cube",
+            "place_red_cube",
+            "pick_yellow_cube",
+            "place_yellow_cube",
+            "blue_cube_untouched"
+          ],
+          "rule_ids": []
+        }
+      ]
+    },
+    "2-1": {
+      "subtasks": [
+        {
+          "id": "front_to_right_and_start",
+          "rubric_ids": [
+            "pick_front_bread",
+            "place_front_bread_right_slot",
+            "lever_down",
+            "black_button_pressed"
+          ],
+          "rule_ids": []
+        },
+        {
+          "id": "white_button_lift_and_left_to_back",
+          "rubric_ids": [
+            "white_button_pressed",
+            "lever_up",
+            "pick_left_bread",
+            "place_left_bread_back_box"
+          ],
+          "rule_ids": []
+        }
+      ]
+    },
+    "2-2": {
+      "subtasks": [
+        {
+          "id": "slots_to_boxes",
+          "rubric_ids": [
+            "pick_left_bread",
+            "place_left_bread_back_box",
+            "pick_right_bread",
+            "place_right_bread_front_box"
+          ],
+          "rule_ids": []
+        },
+        {
+          "id": "front_to_right_and_start",
+          "rubric_ids": [
+            "pick_front_bread",
+            "place_front_bread_right_slot",
+            "lever_down",
+            "black_button_pressed"
+          ],
+          "rule_ids": []
+        }
+      ]
+    },
+    "2-3": {
+      "subtasks": [
+        {
+          "id": "back_to_left_and_start",
+          "rubric_ids": [
+            "pick_back_bread",
+            "place_back_bread_left_slot",
+            "lever_down",
+            "black_button_pressed"
+          ],
+          "rule_ids": []
+        }
+      ]
+    },
+    "3-1": {
+      "subtasks": [
+        {
+          "id": "open_door_and_drawer",
+          "rubric_ids": [
+            "door_open",
+            "drawer_open"
+          ],
+          "rule_ids": [
+            "tiramisu_picked_early",
+            "tiramisu_placed_early"
+          ]
+        },
+        {
+          "id": "load_close_and_turn_right",
+          "rubric_ids": [
+            "pick_tiramisu",
+            "place_tiramisu",
+            "drawer_close",
+            "door_close",
+            "knob_right"
+          ],
+          "rule_ids": []
+        },
+        {
+          "id": "turn_left_open_and_drawer",
+          "rubric_ids": [
+            "knob_left",
+            "door_reopen",
+            "drawer_reopen"
+          ],
+          "rule_ids": []
+        }
+      ]
+    },
+    "3-2": {
+      "subtasks": [
+        {
+          "id": "open_door_and_drawer",
+          "rubric_ids": [
+            "door_open",
+            "drawer_open"
+          ],
+          "rule_ids": [
+            "tiramisu_picked_early",
+            "tiramisu_placed_early"
+          ]
+        },
+        {
+          "id": "load_close_and_turn_right",
+          "rubric_ids": [
+            "pick_tiramisu",
+            "place_tiramisu",
+            "drawer_close",
+            "door_close",
+            "knob_right"
+          ],
+          "rule_ids": []
+        },
+        {
+          "id": "turn_left_open_and_drawer",
+          "rubric_ids": [
+            "knob_left",
+            "door_reopen",
+            "drawer_reopen"
+          ],
+          "rule_ids": []
+        }
+      ]
+    },
+    "3-3": {
+      "subtasks": [
+        {
+          "id": "drawer_only",
+          "rubric_ids": [
+            "drawer_open"
+          ],
+          "rule_ids": [
+            "tiramisu_picked_early",
+            "tiramisu_placed_early"
+          ]
+        },
+        {
+          "id": "load_close_and_turn_right",
+          "rubric_ids": [
+            "pick_tiramisu",
+            "place_tiramisu",
+            "drawer_close",
+            "door_close",
+            "knob_right"
+          ],
+          "rule_ids": []
+        }
+      ]
+    }
+  },
+  "handoff_dependencies": {
+    "black_button_is_pressed": {
+      "expected_value": "pressed",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "The black button is in the required pressed state; a released endpoint cannot establish an earlier press."
+    },
+    "black_button_unchanged": {
+      "expected_value": "unchanged",
+      "evidence_policy": "first_and_final",
+      "process_only": true,
+      "description": "The black button was not operated at any time during the episode."
+    },
+    "door_is_closed": {
+      "expected_value": "closed",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "The microwave door is closed."
+    },
+    "door_is_open": {
+      "expected_value": "open",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "The microwave door is open."
+    },
+    "drawer_is_closed": {
+      "expected_value": "closed",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "The microwave drawer is closed."
+    },
+    "drawer_is_open": {
+      "expected_value": "open",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "The microwave drawer is pulled out into its required open position."
+    },
+    "front_box_has_bread": {
+      "expected_value": "bread_present",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "Bread is present in the front box."
+    },
+    "knob_is_right": {
+      "expected_value": "right",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "The microwave knob is in its right position."
+    },
+    "left_slot_has_bread": {
+      "expected_value": "bread_present",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "Bread is present in the left toaster slot."
+    },
+    "lever_is_down": {
+      "expected_value": "down",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "The gray lever is in its lower position."
+    },
+    "lever_unchanged": {
+      "expected_value": "unchanged",
+      "evidence_policy": "first_and_final",
+      "process_only": true,
+      "description": "The gray lever was not operated at any time during the episode."
+    },
+    "right_slot_has_bread": {
+      "expected_value": "bread_present",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "Bread is present in the right toaster slot."
+    },
+    "right_slot_is_empty": {
+      "expected_value": "empty",
+      "evidence_policy": "final",
+      "process_only": false,
+      "description": "The right toaster slot is empty."
+    }
+  }
+}

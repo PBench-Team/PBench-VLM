@@ -1,0 +1,424 @@
+diff --git a/preprocess/episodic_memory/generate_fine_caption.py b/preprocess/episodic_memory/generate_fine_caption.py
+index f1ced0d..be6dbfe 100644
+--- a/preprocess/episodic_memory/generate_fine_caption.py
++++ b/preprocess/episodic_memory/generate_fine_caption.py
+@@ -30,7 +30,8 @@ Write a caption describing both the visual content and the audible content of th
+ 
+ Guidelines:
+ - Describe visible actions, people, objects, and environment.
+-- Include relevant speech, sounds, or audio events.
++- Include speech or audio events only when explicitly provided in transcript lines.
++- If no transcript is provided, describe visible content only; do not infer audio.
+ - Keep the caption factual and neutral.
+ - Do not mention frames, timestamps, or that the input came from frames.
+ - Avoid speculation about emotions or intentions unless clearly visible or stated in speech.
+@@ -340,12 +341,12 @@ def release_frames(frames: list[FrameSample]) -> None:
+ 
+ def process_video(
+     video_file: Path,
+-    transcript_file: Path,
++    transcript_file: Path | None,
+     output_file: Path,
+     model: LLMModel,
+     unit_time: int,
+ ) -> int:
+-    transcript_entries = parse_transcript(transcript_file)
++    transcript_entries = parse_transcript(transcript_file) if transcript_file is not None else []
+     video_reader = VideoReader(str(video_file), ctx=cpu(0))
+     duration, average_fps = get_video_duration(video_reader)
+     video_reader_ctx = VideoReaderContext(
+@@ -359,6 +360,7 @@ def process_video(
+     results: list[tuple[int, str]] = []
+     generation_errors: list[str] = []
+     max_workers = min(64, os.cpu_count() or 1, len(segments)) if segments else 1
++    max_workers = max(1, min(max_workers, int(os.environ.get("WORLDMM_CAPTION_WORKERS", max_workers))))
+ 
+     with ThreadPoolExecutor(max_workers=max_workers) as executor:
+         future_to_idx = {
+@@ -415,7 +417,8 @@ def main() -> None:
+     parser.add_argument("--video-path", type=Path, default=Path("data/Video-MME/data"), help="Path to a video file or a directory of videos.")
+     parser.add_argument("--transcript-path", type=Path, default=Path("data/Video-MME/transcript"), help="Path to an `.srt` file or a directory of transcripts.")
+     parser.add_argument("--output-path", type=Path, default=Path("data/Video-MME/caption"), help="Output `.json` file for single-file input, or caption directory for transcript directories.")
+-    parser.add_argument("--model", type=str, default="gpt-5-mini", help="LLM model name.")
++    parser.add_argument("--model", type=str, default=os.environ.get("WORLDMM_LLM_MODEL", "gpt-5-mini"), help="LLM model name.")
++    parser.add_argument("--no-transcript", action="store_true", help="Generate captions from video frames without subtitles or speech recognition.")
+     parser.add_argument("--unit-time", type=int, default=10, help="Segment length in seconds.")
+     parser.add_argument("--overwrite", action="store_true", help="Overwrite existing caption files.")
+     args = parser.parse_args()
+@@ -423,10 +426,17 @@ def main() -> None:
+     if args.unit_time < 1:
+         parser.error("--unit-time must be at least 1.")
+ 
+-    validate_paths(args.video_path, args.transcript_path, args.output_path)
+-
+-    transcript_files = discover_transcript_files(args.transcript_path)
+     relative_index, stem_index = build_video_index(args.video_path)
++    if args.no_transcript:
++        transcript_files = list(relative_index.values()) if args.video_path.is_dir() else [args.video_path]
++        if args.video_path.is_dir() and args.output_path.suffix:
++            parser.error("Directory video input requires an output directory.")
++        stems = [path.stem for path in transcript_files]
++        if len(stems) != len(set(stems)):
++            parser.error("Video filenames must have unique stems to avoid overwriting caption outputs.")
++    else:
++        validate_paths(args.video_path, args.transcript_path, args.output_path)
++        transcript_files = discover_transcript_files(args.transcript_path)
+     model = LLMModel(model_name=args.model)
+ 
+     processed = 0
+@@ -437,7 +447,7 @@ def main() -> None:
+     for transcript_file in progress_bar:
+         progress_bar.set_postfix(processed=processed, skipped=skipped, failed=failed, file=transcript_file.name)
+         try:
+-            video_file = resolve_video_path(
++            video_file = transcript_file if args.no_transcript else resolve_video_path(
+                 transcript_file=transcript_file,
+                 transcript_root=args.transcript_path,
+                 video_path=args.video_path,
+@@ -448,7 +458,7 @@ def main() -> None:
+                 video_file=video_file,
+                 video_path=args.video_path,
+                 transcript_file=transcript_file,
+-                transcript_path=args.transcript_path,
++                transcript_path=args.video_path if args.no_transcript else args.transcript_path,
+                 output_path=args.output_path,
+                 unit_time=args.unit_time,
+             )
+@@ -459,7 +469,7 @@ def main() -> None:
+ 
+             segment_count = process_video(
+                 video_file=video_file,
+-                transcript_file=transcript_file,
++                transcript_file=None if args.no_transcript else transcript_file,
+                 output_file=output_file,
+                 model=model,
+                 unit_time=args.unit_time,
+@@ -475,6 +485,8 @@ def main() -> None:
+         "Finished fine caption generation: "
+         f"processed={processed} skipped={skipped} failed={failed} output={args.output_path}"
+     )
++    if failed:
++        raise SystemExit(1)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/src/HippoRAG/src/hipporag/HippoRAG.py b/src/HippoRAG/src/hipporag/HippoRAG.py
+index 33cba52..cd056f8 100644
+--- a/src/HippoRAG/src/hipporag/HippoRAG.py
++++ b/src/HippoRAG/src/hipporag/HippoRAG.py
+@@ -1062,7 +1062,9 @@ class HippoRAG:
+                 if phrase_id is not None:
+                     all_phrase_weights[phrase_id] = 0.0
+ 
+-        assert np.count_nonzero(all_phrase_weights) == len(linking_score_map.keys())
++        # Min/max-normalized fact scores may legitimately be zero. Selection
++        # membership does not imply a positive PageRank reset weight.
++        assert np.count_nonzero(all_phrase_weights) <= len(linking_score_map.keys())
+         return all_phrase_weights, linking_score_map
+ 
+     def graph_search_with_fact_entities(self, query: str,
+@@ -1127,9 +1129,10 @@ class HippoRAG:
+                     phrase_weights[phrase_id] += weighted_fact_score
+                     number_of_occurs[phrase_id] += 1
+ 
+-                phrases_and_ids.add((phrase, phrase_id))
++                    phrases_and_ids.add((phrase, phrase_id))
+ 
+-        phrase_weights /= number_of_occurs
++        np.divide(phrase_weights, number_of_occurs, out=phrase_weights,
++                  where=number_of_occurs > 0)
+ 
+         for phrase, phrase_id in phrases_and_ids:
+             if phrase not in phrase_scores:
+@@ -1165,7 +1168,14 @@ class HippoRAG:
+         if len(linking_score_map) > 30:
+             linking_score_map = dict(sorted(linking_score_map.items(), key=lambda x: x[1], reverse=True)[:30])
+ 
+-        assert sum(node_weights) > 0, f'No phrases found in the graph for the given facts: {top_k_facts}'
++        if not np.all(np.isfinite(node_weights)):
++            raise ValueError('Nonfinite graph retrieval weights')
++        if sum(node_weights) <= 0:
++            # If no selected entity contributes and passage weighting is off,
++            # PPR cannot accept an all-zero reset vector; preserve the
++            # existing dense ranking, as in the native no-facts retrieval path.
++            logger.warning('No positive graph reset weights; returning dense passage ranking')
++            return dpr_sorted_doc_ids, dpr_sorted_doc_scores
+ 
+         #Running PPR algorithm based on the passage and phrase weights previously assigned
+         ppr_sorted_doc_ids, ppr_sorted_doc_scores = self.run_ppr(node_weights, damping=self.global_config.damping)
+diff --git a/src/worldmm/embedding/qwen3_embedding.py b/src/worldmm/embedding/qwen3_embedding.py
+index b2adb7f..6e7efd3 100644
+--- a/src/worldmm/embedding/qwen3_embedding.py
++++ b/src/worldmm/embedding/qwen3_embedding.py
+@@ -1,17 +1,18 @@
+ from typing import Union, List
+ import numpy as np
+ from sentence_transformers import SentenceTransformer
++from ..config import resolve_model_path
+ 
+ 
+ class Qwen3EmbeddingModel:
+     """Wrapper for Qwen3 Embedding Model"""
+     
+     def __init__(self, model_name: str = "Qwen/Qwen3-Embedding-4B", device: str = "auto"):
+-        self.model_name = model_name
++        self.model_name = resolve_model_path(model_name)
+         self.device = device
+         
+         self.model = SentenceTransformer(
+-            model_name,
++            self.model_name,
+             model_kwargs={"attn_implementation": "flash_attention_2", "dtype": "auto", "device_map": device},
+             tokenizer_kwargs={"padding_side": "left"},
+         )
+diff --git a/src/worldmm/embedding/vlm2vecv2.py b/src/worldmm/embedding/vlm2vecv2.py
+index f7b3887..ea4d11c 100644
+--- a/src/worldmm/embedding/vlm2vecv2.py
++++ b/src/worldmm/embedding/vlm2vecv2.py
+@@ -4,6 +4,8 @@ import logging
+ import numpy as np
+ import torch
+ from torch.amp.autocast_mode import autocast
++from peft import PeftConfig
++from ..config import resolve_model_path
+ 
+ from .VLM2Vec.src.arguments import ModelArguments, DataArguments
+ from .VLM2Vec.src.model.model import MMEBModel
+@@ -33,7 +35,7 @@ class VLM2VecV2EmbeddingModel:
+             normalize: Whether to normalize embeddings
+             device: Device to run model on
+         """
+-        self.model_name = model_name
++        self.model_name = resolve_model_path(model_name)
+         self.pooling = pooling
+         self.normalize = normalize
+         self.device = device
+@@ -48,8 +50,10 @@ class VLM2VecV2EmbeddingModel:
+     def _load_model(self):
+         """Load the VLM2Vec V2.0 model and processor"""
+         # Set up model arguments
++        adapter_config = PeftConfig.from_pretrained(self.model_name)
+         model_args = ModelArguments(
+-            model_name=self.model_name,
++            model_name=resolve_model_path(adapter_config.base_model_name_or_path),
++            checkpoint_path=self.model_name,
+             pooling=self.pooling,
+             normalize=self.normalize,
+             model_backbone='qwen2_vl',
+@@ -283,4 +287,4 @@ class VLM2VecV2EmbeddingModel:
+             )
+             test_input = {key: value.to(self.device) for key, value in test_input.items()}
+             output = self.model(tgt=test_input)["tgt_reps"]
+-            return output.shape[-1]
+\ No newline at end of file
++            return output.shape[-1]
+diff --git a/src/worldmm/llm/llm_wrapper.py b/src/worldmm/llm/llm_wrapper.py
+index 8ae3a8c..0c978b7 100644
+--- a/src/worldmm/llm/llm_wrapper.py
++++ b/src/worldmm/llm/llm_wrapper.py
+@@ -1,6 +1,7 @@
+ """
+ Unified interface for multiple LLM providers
+ """
++import os
+ from typing import Any, Dict, List, Union, Optional
+ 
+ 
+@@ -33,6 +34,7 @@ class LLMModel:
+         Returns:
+             str: The detected or specified provider name
+         """
++        provider = provider or os.environ.get("WORLDMM_LLM_PROVIDER")
+         if provider is not None:
+             return provider.lower()
+         
+@@ -47,6 +49,9 @@ class LLMModel:
+             raise ValueError(f"Unknown model name: {model_name}")
+ 
+     def _init_model(self, **kwargs):
++        if self.provider in {"openai-compatible", "vllm"}:
++            from .openai_compatible import ChatCompletionsModel
++            return ChatCompletionsModel(model_name=self.model_name, **kwargs)
+         if self.provider == "openai":
+             from .openai_gpt import OpenAIModel
+             return OpenAIModel(model_name=self.model_name, **kwargs)
+@@ -60,7 +65,7 @@ class LLMModel:
+         """
+         Unified generate method for all LLMs.
+         """
+-        if self.provider == "openai":
++        if self.provider in {"openai", "openai-compatible", "vllm"}:
+             return self.model.generate(prompt, **kwargs)
+         elif self.provider == "qwen3vl":
+             return self.model.generate(prompt, **kwargs)
+@@ -71,7 +76,7 @@ class LLMModel:
+         """
+         Unified batch generate method for all LLMs.
+         """
+-        if self.provider == "openai":
++        if self.provider in {"openai", "openai-compatible", "vllm"}:
+             return self.model.generate_batch(batch_prompts, **kwargs)
+         elif self.provider == "qwen3vl":
+             return self.model.generate_batch(batch_prompts, **kwargs)
+diff --git a/src/worldmm/llm/qwen3vl.py b/src/worldmm/llm/qwen3vl.py
+index b2427e9..cbf65ac 100644
+--- a/src/worldmm/llm/qwen3vl.py
++++ b/src/worldmm/llm/qwen3vl.py
+@@ -10,6 +10,7 @@ import logging
+ import os
+ from concurrent.futures import ThreadPoolExecutor, as_completed
+ from pathlib import Path
++from threading import Lock
+ from typing import Any, Dict, List, Optional, Tuple, Union
+ 
+ import torch
+@@ -19,6 +20,7 @@ from transformers import Qwen3VLForConditionalGeneration, AutoProcessor
+ from qwen_vl_utils import process_vision_info
+ 
+ from .utils import dynamic_retry_decorator
++from ..config import resolve_model_path
+ 
+ # Configure logging
+ logger = logging.getLogger(__name__)
+@@ -50,6 +52,8 @@ class Qwen3VLModel:
+         quality: int = 85,
+         fps: Optional[int] = None,
+         nframes: Optional[int] = None,
++        response_observer=None,
++        preserve_text: bool = False,
+         **kwargs: Any,
+     ) -> None:
+         """
+@@ -77,7 +81,8 @@ class Qwen3VLModel:
+             raise ValueError(f"Unsupported model: {model_name}. Available: {list(MODEL_DICT.keys())}")
+ 
+         # Set instance attributes
+-        self.model_name = MODEL_DICT[model_name]
++        self.model_name = resolve_model_path(MODEL_DICT[model_name])
++        self._generation_lock = Lock()
+         self.max_retries = max(1, max_retries)
+         self.max_size = max_size
+         self.max_size_video = max_size_video
+@@ -85,6 +90,8 @@ class Qwen3VLModel:
+         self.fps = fps
+         self.nframes = nframes
+         self.kwargs = kwargs
++        self.response_observer = response_observer
++        self.preserve_text = preserve_text
+ 
+         # Initialize model
+         try:
+@@ -174,7 +181,9 @@ class Qwen3VLModel:
+             img = img.convert("RGB")
+         
+         # Resize maintaining aspect ratio
+-        img.thumbnail(self.max_size, Image.Resampling.LANCZOS)
++        img = img.copy()
++        if self.max_size is not None:
++            img.thumbnail(self.max_size, Image.Resampling.LANCZOS)
+         
+         return img
+ 
+@@ -204,7 +213,8 @@ class Qwen3VLModel:
+                         img = img.convert("RGB")
+                     
+                     # Resize maintaining aspect ratio
+-                    img.thumbnail(self.max_size_video, Image.Resampling.LANCZOS)
++                    if self.max_size_video is not None:
++                        img.thumbnail(self.max_size_video, Image.Resampling.LANCZOS)
+                     
+                     frames.append(img)
+                 except Exception as e:
+@@ -249,7 +259,7 @@ class Qwen3VLModel:
+                 try:
+                     future.result()
+                 except Exception as e:
+-                    logger.error(f"Error processing content: {e}")
++                    raise Qwen3VLModelError("Failed to process media") from e
+                     
+         return prompt_copy
+ 
+@@ -310,8 +320,7 @@ class Qwen3VLModel:
+                         video_frames = fut.result()
+                         results.append((i, "video", video_frames))
+                 except Exception as e:
+-                    logger.error(f"Failed to process {media_type} content at index {i}: {e}")
+-                    results.append((i, "error", None))
++                    raise Qwen3VLModelError(f"Failed to process {media_type} at index {i}") from e
+ 
+             # Sort results by original index to maintain order
+             results.sort(key=lambda x: x[0])
+@@ -337,6 +346,11 @@ class Qwen3VLModel:
+ 
+     @dynamic_retry_decorator
+     def generate(self, prompt: Union[str, List[Dict[str, Any]]], text_format: Optional[type] = None, **kwargs) -> Any:
++        # Callers parallelize API requests; a local GPU model must serialize them.
++        with self._generation_lock:
++            return self._generate(prompt, text_format=text_format, **kwargs)
++
++    def _generate(self, prompt: Union[str, List[Dict[str, Any]]], text_format: Optional[type] = None, **kwargs) -> Any:
+         """
+         Generate completion for a single prompt.
+         
+@@ -362,7 +376,10 @@ class Qwen3VLModel:
+             
+             # Process vision info (images and videos)
+             # process_vision_info returns (image_inputs, video_inputs, video_kwargs)
+-            vision_outputs = process_vision_info(messages)
++            vision_options = {}
++            if self.max_size is None:
++                vision_options["image_patch_size"] = self.processor.image_processor.patch_size
++            vision_outputs = process_vision_info(messages, **vision_options)
+             image_inputs = vision_outputs[0] if len(vision_outputs) > 0 else None
+             video_inputs = vision_outputs[1] if len(vision_outputs) > 1 else None
+             
+@@ -373,6 +390,7 @@ class Qwen3VLModel:
+                 videos=video_inputs,
+                 padding=True,
+                 return_tensors="pt",
++                **({"do_resize": False} if self.max_size is None else {}),
+             )
+             inputs = inputs.to(self.model.device)
+             
+@@ -396,7 +414,15 @@ class Qwen3VLModel:
+                 clean_up_tokenization_spaces=False
+             )
+             
+-            result = output_text[0].strip() if output_text else ""
++            result = output_text[0] if output_text else ""
++            if self.response_observer is not None:
++                generated_count = len(generated_ids_trimmed[0])
++                self.response_observer({"content": result, "model": self.model_name,
++                                        "finish_reason": "length" if generated_count >= gen_kwargs["max_new_tokens"] else "stop",
++                                        "usage": {"prompt_tokens": int(inputs.input_ids.shape[-1]),
++                                                  "completion_tokens": generated_count}})
++            if not self.preserve_text:
++                result = result.strip()
+             
+             # Parse response using text_format if provided
+             if text_format is not None:
+diff --git a/src/worldmm/memory/episodic/multiscale.py b/src/worldmm/memory/episodic/multiscale.py
+index 1ec3190..7f52059 100644
+--- a/src/worldmm/memory/episodic/multiscale.py
++++ b/src/worldmm/memory/episodic/multiscale.py
+@@ -123,7 +123,7 @@ if __name__ == "__main__":
+ 
+     parser = argparse.ArgumentParser(description="Generate multiscale episodic memory.")
+     parser.add_argument("--caption_dir", required=True, help="Single video dir or parent of {videoID}/ subdirs")
+-    parser.add_argument("--model", default="gpt-5-mini", help="LLM model name")
++    parser.add_argument("--model", default=os.environ.get("WORLDMM_LLM_MODEL", "gpt-5-mini"), help="LLM model name")
+     parser.add_argument("--base_name", default="10sec.json", help="Base caption filename in each directory")
+     parser.add_argument("--windows", default="30,180,600", help="Comma-separated window sizes in seconds")
+     parser.add_argument("--granularity_names", default="30sec,3min,10min", help="Comma-separated output granularity names")
+diff --git a/src/worldmm/memory/episodic/openie.py b/src/worldmm/memory/episodic/openie.py
+index 9769b29..a549290 100644
+--- a/src/worldmm/memory/episodic/openie.py
++++ b/src/worldmm/memory/episodic/openie.py
+@@ -16,6 +16,7 @@ class OpenIE:
+         # Init prompt template manager
+         self.prompt_template_manager = PromptTemplateManager(role_mapping={"system": "system", "user": "user", "assistant": "assistant"})
+         self.llm_model = llm_model
++        self.max_retries = 1 if getattr(llm_model, "benchmark_no_retry", False) else 5
+ 
+     @dynamic_retry_decorator
+     def _execute_ner_call(self, ner_input_message) -> List[str]:
