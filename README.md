@@ -22,7 +22,7 @@ Official process-evaluation benchmark and evaluation harness for **PrototypeBenc
    - **Anomaly clips** (`13` dangerous, `26` stagnation): positive-event recall on annotated anomaly intervals.
 2. **Full-Video Event Retrieval** (215 valid episodes, unsegmented videos):
    - Autonomously locate and classify events without human boundaries using a process-isolated `pbench-worker-v1` video-agent interface (with a reference **[WorldMM](agents/worldmm/README.md)** integration).
-   - Scored by exact optimal one-to-one temporal matching at $\operatorname{tIoU} \in \{0.3, 0.5, 0.7\}$ over `283` eligible actions, `22` dangerous events, `38` stagnation events, and `16` individual violation reasons.
+   - Scored by exact optimal one-to-one temporal matching at tIoU ∈ {0.3, 0.5, 0.7} over `283` eligible actions, `22` dangerous events, `38` stagnation events, and `16` individual violation reasons.
 
 ---
 
@@ -39,7 +39,7 @@ Official process-evaluation benchmark and evaluation harness for **PrototypeBenc
 | One-shot | **Qwen3.8-27B** | **290 (72.68%)** | **99 (77.34%)** | 0 (0.00%) | **26 (100.00%)** |
 | One-shot | ProcVLM-2B | 132 (33.08%) | 82 (64.06%) | **5 (38.46%)** | 0 (0.00%) |
 
-### Full-Video Event Retrieval (WorldMM Diagnostic, $\operatorname{tIoU} = 0.5$)
+### Full-Video Event Retrieval (WorldMM Diagnostic, tIoU = 0.5)
 
 | Backbone VLM | Action Loc. (`L/283`) | Action Joint (`J/283`) | Danger (`D/22`) | Stagnation (`S/38`) | Reasons (`R/16`) |
 | :--- | ---: | ---: | ---: | ---: | ---: |

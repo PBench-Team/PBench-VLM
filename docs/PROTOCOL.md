@@ -69,9 +69,9 @@ Every model returns a single JSON object validated by `pbench_vlm.parsing.parse_
 
 For half-open intervals $P = [s_1, e_1)$ and $G = [s_2, e_2)$:
 
-$$\operatorname{tIoU}(P, G) = \frac{|P \cap G|}{|P \cup G|}$$
+$$\mathrm{tIoU}(P, G) = \frac{|P \cap G|}{|P \cup G|}$$
 
 At thresholds $\theta \in \{0.3, 0.5, 0.7\}$ (primary threshold $\theta = 0.5$):
-1. Candidate pairs require matching episode, event type, and (for actions) matching `rubric_id` or `rule_id`, with $\operatorname{tIoU}(P, G) \ge \theta$.
+1. Candidate pairs require matching episode, event type, and (for actions) matching `rubric_id` or `rule_id`, with $\mathrm{tIoU}(P, G) \ge \theta$.
 2. Exact rational (`fractions.Fraction`) min-cost max-flow solves deterministic one-to-one matching, maximizing **(1) match cardinality**, **(2) total tIoU**, and **(3) lexicographically smallest sorted `(reference_id, prediction_id)` tie-breaker**.
 3. Action outcome, evidence role, and violation reasons are checked **after** temporal matching.
