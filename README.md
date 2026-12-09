@@ -4,6 +4,7 @@
 
 Official process-evaluation benchmark and evaluation harness for **PrototypeBench (PBench)**: *Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding*.
 
+- **Paper (arXiv):** https://arxiv.org/abs/2612.13404
 - **Project Page:** https://pbench-team.github.io/PrototypeBench/
 - **Dataset (HuggingFace):** https://huggingface.co/datasets/PBench/PBench-VLM
 - **Simulation Benchmark:** https://github.com/PBench-Team/PBench-VLA-Sim
@@ -180,7 +181,7 @@ If you use PBench-VLM in your research, please cite PrototypeBench:
              and Zhang, Shuwen and Li, Yueyan and Wang, Haibo and Li, Dapeng and Ke, Zundi
              and Cui, Mengke and Li, Guanlin and Ji, Hongjin and Sun, Luoyang and Li, Fengfa
              and Ren, Lei and Wang, Xiaojie and Yuan, Caixia and Feng, Fangxiang},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.13404},
   year    = {2026}
 }
 ```

@@ -4,6 +4,7 @@
 
 **PrototypeBench (PBench)** 的官方过程理解评测基准与评测框架（论文：*Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding*）。
 
+- **论文（arXiv）：** https://arxiv.org/abs/2612.13404
 - **项目主页：** https://pbench-team.github.io/PrototypeBench/
 - **数据集（HuggingFace）：** https://huggingface.co/datasets/PBench/PBench-VLM
 - **仿真基准代码：** https://github.com/PBench-Team/PBench-VLA-Sim
@@ -107,6 +108,23 @@ pbench-vlm score \
 - [接入自定义 VLM](docs/CUSTOM_VLM.md)
 - [接入自定义视频智能体 (`pbench-worker-v1`)](docs/CUSTOM_AGENT.md)
 - [WorldMM 配置指南](agents/worldmm/README.md)
+
+## 引用
+
+如果你的研究使用了 PBench-VLM，请引用 PrototypeBench：
+
+```bibtex
+@article{xia2026prototypebench,
+  title   = {PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes,
+             Automated Scene Switching, and Process Understanding},
+  author  = {Xia, Guoyang and Peng, Kun and Liao, Zeyu and L{\"u}, Chenbo and Yu, Haofu
+             and Zhang, Shuwen and Li, Yueyan and Wang, Haibo and Li, Dapeng and Ke, Zundi
+             and Cui, Mengke and Li, Guanlin and Ji, Hongjin and Sun, Luoyang and Li, Fengfa
+             and Ren, Lei and Wang, Xiaojie and Yuan, Caixia and Feng, Fangxiang},
+  journal = {arXiv preprint arXiv:2612.13404},
+  year    = {2026}
+}
+```
 
 ## 许可协议
 
